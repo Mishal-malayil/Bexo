@@ -1,0 +1,59 @@
+
+<nav class="bexo-navbar">
+  <div class="container">
+    <div class="navbar-content">
+
+      <!-- Logo -->
+      <a routerLink="/" class="bexo-logo">
+        BEXO<span>.</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="nav-links">
+        <a routerLink="/" routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact: true}">
+          Home
+        </a>
+
+        <a routerLink="/products" routerLinkActive="active">
+          Shop
+        </a>
+
+        <a routerLink="/" fragment="categories">
+          Collections
+        </a>
+
+        <a routerLink="/products">
+          New Arrivals
+        </a>
+
+        <a routerLink="/" fragment="about">
+          About
+        </a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="navbar-actions">
+
+        <form class="nav-search" (submit)="$event.preventDefault()">
+          <i class="bi bi-search"></i>
+          <input type="search" placeholder="Search shoes...">
+        </form>
+
+        <a routerLink="/login" class="nav-icon" aria-label="Account">
+          <i class="bi bi-person"></i>
+        </a>
+
+        <a routerLink="/wishlist" class="nav-icon" aria-label="Wishlist">
+          <i class="bi bi-heart"></i>
+        </a>
+
+        <a routerLink="/cart" class="nav-icon" aria-label="Cart">
+          <i class="bi bi-bag"></i>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</nav>

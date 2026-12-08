@@ -1,0 +1,46 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-blue: #0057D9;
+  --secondary-blue: #003399;
+  --dark-blue: #001F5B;
+  --white: #FFFFFF;
+  --text-dark: #001F3F;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+}
+
+.btn-bexo {
+  background: var(--primary-blue);
+  color: var(--white);
+  border: 1px solid var(--primary-blue);
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-bexo:hover {
+  background: var(--secondary-blue);
+  color: var(--white);
+}
+
+.section-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--dark-blue);
+}

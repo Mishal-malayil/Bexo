@@ -1,0 +1,553 @@
+/* BEXO — home hero, design 15: full-bleed deep navy & white concentric speed-tunnel
+   Uses the SAME markup as hero-v6.html (only the CSS changes).
+   Needs /images/bexo-shoes6-cutout.webp */
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+.hero-section {
+  --navy: #031529;
+  --cobalt: #083369;
+  --royal: #1456a8;
+  --crisp-white: #ffffff;
+  --white-muted: rgba(255, 255, 255, 0.78);
+  --tunnel-x: 68%;
+  --tunnel-y: 50%;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--nav-height, 72px));
+  padding: 4.5rem 0;
+  background:
+    radial-gradient(
+      circle at var(--tunnel-x) var(--tunnel-y),
+      var(--royal) 0%,
+      var(--cobalt) 34%,
+      var(--navy) 78%
+    );
+  color: var(--crisp-white);
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Full-bleed background: perspective speed lines + concentric white tunnel ---------- */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Perspective vanishing-point rays converging toward the shoe across the full hero */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(
+      from 0deg at var(--tunnel-x) var(--tunnel-y),
+      rgba(255, 255, 255, 0.16) 0deg 1.4deg,
+      transparent 1.4deg 15deg,
+      rgba(255, 255, 255, 0.08) 15deg 16deg,
+      transparent 16deg 30deg
+    );
+  -webkit-mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), transparent 10%, #000 32%, rgba(0, 0, 0, 0.45) 85%);
+  mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), transparent 10%, #000 32%, rgba(0, 0, 0, 0.45) 85%);
+}
+
+/* Concentric crisp white perspective rings creating tunnel depth */
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(
+      circle at var(--tunnel-x) var(--tunnel-y),
+      transparent 0 42px,
+      rgba(255, 255, 255, 0.16) 42px 44px,
+      transparent 44px 96px,
+      rgba(255, 255, 255, 0.08) 96px 97px,
+      transparent 97px 156px
+    );
+  -webkit-mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), rgba(0, 0, 0, 0.35) 0%, #000 38%, transparent 82%);
+  mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), rgba(0, 0, 0, 0.35) 0%, #000 38%, transparent 82%);
+  animation: bexo-tunnel-flow 12s linear infinite;
+}
+
+/* Re-purpose .hero-cloud elements into forward-rushing crisp white tunnel rings */
+.hero-cloud {
+  position: absolute;
+  top: var(--tunnel-y);
+  left: var(--tunnel-x);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.35);
+  pointer-events: none;
+}
+
+.hero-cloud--teal {
+  width: 28rem;
+  height: 28rem;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.12);
+  animation: bexo-tunnel-ring 4.5s cubic-bezier(0.22, 0.78, 0.36, 1) infinite;
+}
+
+.hero-cloud--magenta {
+  width: 28rem;
+  height: 28rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  animation: bexo-tunnel-ring 4.5s cubic-bezier(0.22, 0.78, 0.36, 1) -1.5s infinite;
+}
+
+.hero-cloud--violet {
+  width: 28rem;
+  height: 28rem;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  animation: bexo-tunnel-ring 4.5s cubic-bezier(0.22, 0.78, 0.36, 1) -3s infinite;
+}
+
+.hero-cloud--teal-left,
+.hero-dust {
+  display: none;
+}
+
+@keyframes bexo-tunnel-flow {
+  from { transform: scale(0.92); }
+  to   { transform: scale(1.08); }
+}
+
+@keyframes bexo-tunnel-ring {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.28);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+
+/* ---------- Left: crisp white typography over deep navy ---------- */
+
+.hero-content {
+  padding-right: 2.5rem;
+}
+
+.hero-label {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.42rem 1rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(3, 21, 41, 0.55);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crisp-white);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.hero-section h1 {
+  margin: 0 0 1.5rem;
+  font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.86;
+  color: var(--crisp-white);
+  text-shadow: 0 10px 28px rgba(2, 10, 22, 0.55);
+}
+
+.hero-section h1 span {
+  display: inline-block;
+  width: fit-content;
+  max-width: none;
+  margin-top: 0.25rem;
+  margin-left: clamp(1.5rem, 5vw, 4rem);
+  padding: 0.06em 0.28em 0.1em;
+  background: var(--crisp-white);
+  color: var(--navy);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px rgba(2, 10, 22, 0.45);
+}
+
+.hero-content > p {
+  max-width: 27rem;
+  margin-bottom: 2rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--white-muted);
+  text-shadow: 0 2px 12px rgba(2, 10, 22, 0.5);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.75rem;
+}
+
+.hero-section .btn-bexo,
+.hero-section .btn-outline-bexo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.92rem 1.75rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.hero-section .btn-bexo {
+  background: var(--crisp-white);
+  border: 2px solid var(--crisp-white);
+  color: var(--navy);
+}
+
+.hero-section .btn-bexo span {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.hero-section .btn-bexo:hover {
+  background: transparent;
+  border-color: var(--crisp-white);
+  color: var(--crisp-white);
+}
+
+.hero-section .btn-bexo:hover span {
+  transform: translateX(4px);
+}
+
+.hero-section .btn-outline-bexo {
+  background: rgba(3, 21, 41, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: var(--crisp-white);
+}
+
+.hero-section .btn-outline-bexo:hover {
+  background: var(--crisp-white);
+  border-color: var(--crisp-white);
+  color: var(--navy);
+}
+
+.hero-section .btn-bexo:focus-visible,
+.hero-section .btn-outline-bexo:focus-visible {
+  outline: 3px solid var(--crisp-white);
+  outline-offset: 3px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 0 2.25rem;
+  max-width: 30rem;
+}
+
+.hero-stats > div {
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--crisp-white);
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--crisp-white);
+}
+
+.hero-stats span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Right: shoe emerging from the speed-tunnel core ---------- */
+
+.hero-image-wrapper {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bright white & royal core lens directly behind the shoe */
+.hero-image-bg {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  width: min(82%, 440px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 52%, transparent 72%);
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+
+/* Grounded dark shadow under the shoe */
+.hero-image-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 52%;
+  bottom: 7%;
+  width: 72%;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(1, 7, 16, 0.88), transparent 72%);
+  transform: translateX(-50%);
+  filter: blur(12px);
+}
+
+.hero-shoe-stage {
+  position: relative;
+  z-index: 2;
+  width: 114%;
+  margin-left: -2%;
+  animation: bexo-enter 1s cubic-bezier(0.18, 0.86, 0.24, 1) 0.1s both;
+}
+
+.hero-shoe-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 38px rgba(1, 7, 16, 0.72));
+  animation: bexo-float 6.5s ease-in-out 1.1s infinite;
+}
+
+.hero-image-label {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 6%;
+  padding: 0.9rem 1.35rem;
+  border: 2px solid var(--crisp-white);
+  border-radius: 1rem;
+  background: var(--crisp-white);
+  box-shadow: 0 18px 36px rgba(1, 7, 16, 0.45);
+}
+
+.hero-image-label span {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--royal);
+}
+
+.hero-image-label strong {
+  font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--navy);
+}
+
+@keyframes bexo-enter {
+  from { opacity: 0; transform: translate(8%, 3%) scale(0.84); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes bexo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-16px) rotate(1.3deg); }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991.98px) {
+  .hero-section {
+    --tunnel-x: 50%;
+    --tunnel-y: 74%;
+    display: block;
+    min-height: 0;
+    padding: 3.5rem 0 4rem;
+  }
+
+  .hero-cloud--teal,
+  .hero-cloud--magenta,
+  .hero-cloud--violet {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .hero-image-bg {
+    left: 50%;
+    width: min(76%, 350px);
+  }
+
+  .hero-content {
+    padding-right: 0;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-image-wrapper {
+    min-height: 450px;
+  }
+
+  .hero-shoe-stage {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .hero-buttons .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .hero-image-wrapper {
+    min-height: 380px;
+  }
+
+  .hero-cloud--teal,
+  .hero-cloud--magenta,
+  .hero-cloud--violet {
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .hero-shoe-stage {
+    width: 106%;
+  }
+
+  .hero-image-label {
+    padding: 0.7rem 1rem;
+  }
+
+  .hero-image-label strong {
+    font-size: 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg::after,
+  .hero-cloud,
+  .hero-shoe-stage,
+  .hero-shoe-image {
+    animation: none;
+  }
+
+  .hero-section .btn-bexo span {
+    transition: none;
+  }
+}
+
+//------------------about---------
+
+
+.about-section {
+  padding: 90px 0;
+  background: #ffffff;
+}
+
+.about-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  height: 430px;
+  background: #f2f4f7;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+.about-image-label {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+
+  strong {
+    font-size: 38px;
+    font-weight: 800;
+  }
+
+  span {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+}
+
+.about-title {
+  margin: 15px 0 20px;
+  color: #001F5B;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+
+  span {
+    color: #0057D9;
+  }
+}
+
+.about-description {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 520px;
+}
+
+.about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 25px;
+
+  div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #001F3F;
+    font-weight: 600;
+  }
+
+  i {
+    color: #0057D9;
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 991px) {
+  .about-section {
+    padding: 60px 0;
+  }
+
+  .about-image {
+    height: 350px;
+  }
+}
