@@ -1,17 +1,27 @@
-/* BEXO — home hero, design 15: full-bleed deep navy & white concentric speed-tunnel
+/* BEXO — home hero, design 12: powder explosion + hover reaction
+   Same as design 11, plus: when the cursor is on the shoe, the powder surges and
+   spins outward, the shoe tilts and glows, and the label card turns blue.
+   (Design 11 follows below, unchanged.)
+
+   BEXO — design 11: powder explosion in blue and white
+   The same kind of background as a colour-powder product shot, but only in blues
+   and white: smoky powder clouds burst out from behind the shoe, and fine grains fly
+   outward. The clouds and grains are drawn with SVG noise (embedded in this file),
+   so there are no extra image files besides the shoe.
    Uses the SAME markup as hero-v6.html (only the CSS changes).
    Needs /images/bexo-shoes6-cutout.webp */
 
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
 
 .hero-section {
-  --navy: #031529;
-  --cobalt: #083369;
-  --royal: #1456a8;
-  --crisp-white: #ffffff;
-  --white-muted: rgba(255, 255, 255, 0.78);
-  --tunnel-x: 68%;
-  --tunnel-y: 50%;
+  --ink: #04122f;
+  --navy: #0a2f7a;
+  --royal: #1b56c8;
+  --sky: #8fc3ff;
+  --white: #ffffff;
+  --white-muted: rgba(255, 255, 255, 0.8);
+  --bx: 68%; /* burst centre (where the shoe sits) */
+  --by: 50%;
 
   position: relative;
   isolation: isolate;
@@ -20,14 +30,8 @@
   align-items: center;
   min-height: calc(100vh - var(--nav-height, 72px));
   padding: 4.5rem 0;
-  background:
-    radial-gradient(
-      circle at var(--tunnel-x) var(--tunnel-y),
-      var(--royal) 0%,
-      var(--cobalt) 34%,
-      var(--navy) 78%
-    );
-  color: var(--crisp-white);
+  background: radial-gradient(circle at var(--bx) var(--by), var(--royal) 0%, var(--navy) 38%, var(--ink) 82%);
+  color: var(--white);
   font-family: "DM Sans", system-ui, sans-serif;
 }
 
@@ -36,108 +40,138 @@
   z-index: 2;
 }
 
-/* ---------- Full-bleed background: perspective speed lines + concentric white tunnel ---------- */
+/* ---------- Powder background ---------- */
 
 .hero-bg {
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
 }
 
-/* Perspective vanishing-point rays converging toward the shoe across the full hero */
+/* bright glow at the centre of the burst */
 .hero-bg::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background:
-    repeating-conic-gradient(
-      from 0deg at var(--tunnel-x) var(--tunnel-y),
-      rgba(255, 255, 255, 0.16) 0deg 1.4deg,
-      transparent 1.4deg 15deg,
-      rgba(255, 255, 255, 0.08) 15deg 16deg,
-      transparent 16deg 30deg
-    );
-  -webkit-mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), transparent 10%, #000 32%, rgba(0, 0, 0, 0.45) 85%);
-  mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), transparent 10%, #000 32%, rgba(0, 0, 0, 0.45) 85%);
+  top: var(--by);
+  left: var(--bx);
+  width: 70vmax;
+  height: 70vmax;
+  margin: -35vmax 0 0 -35vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(143, 195, 255, 0.28) 30%, transparent 62%);
+  opacity: 0.55;
+  animation: bexo-glow 1.4s ease-out both;
 }
 
-/* Concentric crisp white perspective rings creating tunnel depth */
+/* keeps the text side dark and readable; sits on top of the powder */
 .hero-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    repeating-radial-gradient(
-      circle at var(--tunnel-x) var(--tunnel-y),
-      transparent 0 42px,
-      rgba(255, 255, 255, 0.16) 42px 44px,
-      transparent 44px 96px,
-      rgba(255, 255, 255, 0.08) 96px 97px,
-      transparent 97px 156px
-    );
-  -webkit-mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), rgba(0, 0, 0, 0.35) 0%, #000 38%, transparent 82%);
-  mask-image: radial-gradient(circle at var(--tunnel-x) var(--tunnel-y), rgba(0, 0, 0, 0.35) 0%, #000 38%, transparent 82%);
-  animation: bexo-tunnel-flow 12s linear infinite;
+  background: linear-gradient(90deg, rgba(4, 18, 47, 0.94) 0%, rgba(4, 18, 47, 0.66) 30%, transparent 56%);
 }
 
-/* Re-purpose .hero-cloud elements into forward-rushing crisp white tunnel rings */
+/* powder clouds. Class names are kept from design 6.
+   Each one bursts out from the shoe once, then drifts slowly. */
 .hero-cloud {
+  --w: 56vw;
+  --ox: 0vw;
+  --oy: 0vh;
   position: absolute;
-  top: var(--tunnel-y);
-  left: var(--tunnel-x);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) scale(0.35);
-  pointer-events: none;
+  width: var(--w);
+  height: var(--w);
+  left: calc(var(--bx) + var(--ox) - var(--w) / 2);
+  top: calc(var(--by) + var(--oy) - var(--w) / 2);
+  mix-blend-mode: screen;
+  transform-origin: calc(50% - var(--ox)) calc(50% - var(--oy));
+  animation: bexo-puff 1.6s cubic-bezier(0.15, 0.85, 0.25, 1) both;
+}
+
+.hero-cloud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+  animation: bexo-drift 15s ease-in-out infinite alternate;
 }
 
 .hero-cloud--teal {
-  width: 28rem;
-  height: 28rem;
-  border: 2px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 28px rgba(255, 255, 255, 0.12);
-  animation: bexo-tunnel-ring 4.5s cubic-bezier(0.22, 0.78, 0.36, 1) infinite;
+  --w: 58vw;
+  --ox: -14vw;
+  --oy: -12vh;
+  animation-delay: 0s;
 }
+.hero-cloud--teal::before { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 800%22%3E%0A%3Cdefs%3E%0A%3Cfilter id=%22f%22 x=%22-40%25%22 y=%22-40%25%22 width=%22180%25%22 height=%22180%25%22 color-interpolation-filters=%22sRGB%22%3E%0A%3CfeGaussianBlur in=%22SourceGraphic%22 stdDeviation=%2226%22 result=%22b%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.006 0.009%22 numOctaves=%225%22 seed=%223%22 result=%22n%22/%3E%0A%3CfeDisplacementMap in=%22b%22 in2=%22n%22 scale=%22140%22 xChannelSelector=%22R%22 yChannelSelector=%22B%22 result=%22bd%22/%3E%0A%3CfeColorMatrix in=%22n%22 type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.85%22 result=%22na%22/%3E%0A%3CfeComposite in=%22bd%22 in2=%22na%22 operator=%22in%22 result=%22smoke%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.95%22 numOctaves=%222%22 seed=%2210%22 result=%22g%22/%3E%0A%3CfeColorMatrix in=%22g%22 type=%22matrix%22 values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9.0 -4.1%22 result=%22speck%22/%3E%0A%3CfeComposite in=%22smoke%22 in2=%22speck%22 operator=%22in%22 result=%22grain%22/%3E%0A%3CfeMerge%3E%3CfeMergeNode in=%22smoke%22/%3E%3CfeMergeNode in=%22grain%22/%3E%3C/feMerge%3E%0A%3C/filter%3E%0A%3C/defs%3E%0A%3Cg filter=%22url(%23f)%22%3E%3Cellipse cx=%22400%22 cy=%22400%22 rx=%22300%22 ry=%22190%22 fill=%22%23e6f2ff%22 opacity=%22.95%22 transform=%22rotate(-28 400 400)%22/%3E%0A%3Ccircle cx=%22290%22 cy=%22330%22 r=%22120%22 fill=%22%23ffffff%22 opacity=%22.9%22/%3E%0A%3Ccircle cx=%22520%22 cy=%22470%22 r=%22140%22 fill=%22%239fcdff%22 opacity=%22.85%22/%3E%3C/g%3E%3C/svg%3E"); }
 
 .hero-cloud--magenta {
-  width: 28rem;
-  height: 28rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.32);
-  animation: bexo-tunnel-ring 4.5s cubic-bezier(0.22, 0.78, 0.36, 1) -1.5s infinite;
+  --w: 54vw;
+  --ox: -10vw;
+  --oy: 20vh;
+  animation-delay: 0.08s;
 }
+.hero-cloud--magenta::before { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 800%22%3E%0A%3Cdefs%3E%0A%3Cfilter id=%22f%22 x=%22-40%25%22 y=%22-40%25%22 width=%22180%25%22 height=%22180%25%22 color-interpolation-filters=%22sRGB%22%3E%0A%3CfeGaussianBlur in=%22SourceGraphic%22 stdDeviation=%2226%22 result=%22b%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.006 0.009%22 numOctaves=%225%22 seed=%2211%22 result=%22n%22/%3E%0A%3CfeDisplacementMap in=%22b%22 in2=%22n%22 scale=%22140%22 xChannelSelector=%22R%22 yChannelSelector=%22B%22 result=%22bd%22/%3E%0A%3CfeColorMatrix in=%22n%22 type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.85%22 result=%22na%22/%3E%0A%3CfeComposite in=%22bd%22 in2=%22na%22 operator=%22in%22 result=%22smoke%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.95%22 numOctaves=%222%22 seed=%2218%22 result=%22g%22/%3E%0A%3CfeColorMatrix in=%22g%22 type=%22matrix%22 values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9.0 -4.1%22 result=%22speck%22/%3E%0A%3CfeComposite in=%22smoke%22 in2=%22speck%22 operator=%22in%22 result=%22grain%22/%3E%0A%3CfeMerge%3E%3CfeMergeNode in=%22smoke%22/%3E%3CfeMergeNode in=%22grain%22/%3E%3C/feMerge%3E%0A%3C/filter%3E%0A%3C/defs%3E%0A%3Cg filter=%22url(%23f)%22%3E%3Cellipse cx=%22400%22 cy=%22420%22 rx=%22310%22 ry=%22180%22 fill=%22%234f95ff%22 opacity=%22.95%22 transform=%22rotate(20 400 420)%22/%3E%0A%3Ccircle cx=%22520%22 cy=%22360%22 r=%22130%22 fill=%22%238cc2ff%22 opacity=%22.9%22/%3E%0A%3Ccircle cx=%22270%22 cy=%22470%22 r=%22120%22 fill=%22%232b6df0%22 opacity=%22.9%22/%3E%3C/g%3E%3C/svg%3E"); animation-duration: 18s; animation-direction: alternate-reverse; }
 
 .hero-cloud--violet {
-  width: 28rem;
-  height: 28rem;
-  border: 1px dashed rgba(255, 255, 255, 0.35);
-  animation: bexo-tunnel-ring 4.5s cubic-bezier(0.22, 0.78, 0.36, 1) -3s infinite;
+  --w: 50vw;
+  --ox: 14vw;
+  --oy: 16vh;
+  animation-delay: 0.16s;
 }
+.hero-cloud--violet::before { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 800%22%3E%0A%3Cdefs%3E%0A%3Cfilter id=%22f%22 x=%22-40%25%22 y=%22-40%25%22 width=%22180%25%22 height=%22180%25%22 color-interpolation-filters=%22sRGB%22%3E%0A%3CfeGaussianBlur in=%22SourceGraphic%22 stdDeviation=%2226%22 result=%22b%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.008 0.012%22 numOctaves=%225%22 seed=%2221%22 result=%22n%22/%3E%0A%3CfeDisplacementMap in=%22b%22 in2=%22n%22 scale=%22140%22 xChannelSelector=%22R%22 yChannelSelector=%22B%22 result=%22bd%22/%3E%0A%3CfeColorMatrix in=%22n%22 type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.85%22 result=%22na%22/%3E%0A%3CfeComposite in=%22bd%22 in2=%22na%22 operator=%22in%22 result=%22smoke%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.95%22 numOctaves=%222%22 seed=%2228%22 result=%22g%22/%3E%0A%3CfeColorMatrix in=%22g%22 type=%22matrix%22 values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9.0 -4.1%22 result=%22speck%22/%3E%0A%3CfeComposite in=%22smoke%22 in2=%22speck%22 operator=%22in%22 result=%22grain%22/%3E%0A%3CfeMerge%3E%3CfeMergeNode in=%22smoke%22/%3E%3CfeMergeNode in=%22grain%22/%3E%3C/feMerge%3E%0A%3C/filter%3E%0A%3C/defs%3E%0A%3Cg filter=%22url(%23f)%22%3E%3Cellipse cx=%22400%22 cy=%22400%22 rx=%22290%22 ry=%22200%22 fill=%22%231f56d8%22 opacity=%22.95%22 transform=%22rotate(-8 400 400)%22/%3E%0A%3Ccircle cx=%22500%22 cy=%22330%22 r=%22120%22 fill=%22%235aa4ff%22 opacity=%22.85%22/%3E%0A%3Ccircle cx=%22300%22 cy=%22470%22 r=%22130%22 fill=%22%230f3fb3%22 opacity=%22.95%22/%3E%3C/g%3E%3C/svg%3E"); animation-duration: 21s; }
 
-.hero-cloud--teal-left,
+.hero-cloud--teal-left {
+  --w: 42vw;
+  --ox: 12vw;
+  --oy: -22vh;
+  animation-delay: 0.24s;
+}
+.hero-cloud--teal-left::before { background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 800%22%3E%0A%3Cdefs%3E%0A%3Cfilter id=%22f%22 x=%22-40%25%22 y=%22-40%25%22 width=%22180%25%22 height=%22180%25%22 color-interpolation-filters=%22sRGB%22%3E%0A%3CfeGaussianBlur in=%22SourceGraphic%22 stdDeviation=%2226%22 result=%22b%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.009 0.013%22 numOctaves=%225%22 seed=%2235%22 result=%22n%22/%3E%0A%3CfeDisplacementMap in=%22b%22 in2=%22n%22 scale=%22140%22 xChannelSelector=%22R%22 yChannelSelector=%22B%22 result=%22bd%22/%3E%0A%3CfeColorMatrix in=%22n%22 type=%22matrix%22 values=%220 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 0 0 0 -0.85%22 result=%22na%22/%3E%0A%3CfeComposite in=%22bd%22 in2=%22na%22 operator=%22in%22 result=%22smoke%22/%3E%0A%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.95%22 numOctaves=%222%22 seed=%2242%22 result=%22g%22/%3E%0A%3CfeColorMatrix in=%22g%22 type=%22matrix%22 values=%220 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9.0 -4.1%22 result=%22speck%22/%3E%0A%3CfeComposite in=%22smoke%22 in2=%22speck%22 operator=%22in%22 result=%22grain%22/%3E%0A%3CfeMerge%3E%3CfeMergeNode in=%22smoke%22/%3E%3CfeMergeNode in=%22grain%22/%3E%3C/feMerge%3E%0A%3C/filter%3E%0A%3C/defs%3E%0A%3Cg filter=%22url(%23f)%22%3E%3Cellipse cx=%22400%22 cy=%22400%22 rx=%22300%22 ry=%22180%22 fill=%22%23ffffff%22 opacity=%22.95%22 transform=%22rotate(35 400 400)%22/%3E%0A%3Ccircle cx=%22520%22 cy=%22340%22 r=%22115%22 fill=%22%23cfe6ff%22 opacity=%22.95%22/%3E%0A%3Ccircle cx=%22300%22 cy=%22460%22 r=%22110%22 fill=%22%23b5d8ff%22 opacity=%22.9%22/%3E%3C/g%3E%3C/svg%3E"); animation-duration: 17s; animation-direction: alternate-reverse; }
+
+/* flying grains: one layer bursts outward once, a second keeps drifting */
 .hero-dust {
-  display: none;
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 800%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Ccircle cx=%22278%22 cy=%22102%22 r=%223.4%22 fill=%22%233d86ff%22 opacity=%220.83%22/%3E%3Ccircle cx=%22861%22 cy=%22301%22 r=%221.92%22 fill=%22%237db8ff%22 opacity=%220.93%22/%3E%3Ccircle cx=%22227%22 cy=%22303%22 r=%220.8%22 fill=%22%237db8ff%22 opacity=%220.85%22/%3E%3Ccircle cx=%22704%22 cy=%22212%22 r=%224.08%22 fill=%22%233d86ff%22 opacity=%220.49%22/%3E%3Ccircle cx=%22509%22 cy=%22282%22 r=%220.96%22 fill=%22%23ffffff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22750%22 cy=%22605%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.93%22/%3E%3Ccircle cx=%22575%22 cy=%22589%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.79%22/%3E%3Ccircle cx=%22572%22 cy=%22658%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.96%22/%3E%3Ccircle cx=%22978%22 cy=%22498%22 r=%222.4%22 fill=%22%233d86ff%22 opacity=%220.77%22/%3E%3Ccircle cx=%22529%22 cy=%22165%22 r=%221.44%22 fill=%22%23bfe0ff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22350%22 cy=%22430%22 r=%221.92%22 fill=%22%23ffffff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22777%22 cy=%22292%22 r=%224.08%22 fill=%22%237db8ff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22533%22 cy=%22340%22 r=%220.96%22 fill=%22%233d86ff%22 opacity=%220.84%22/%3E%3Ccircle cx=%22938%22 cy=%22343%22 r=%224.08%22 fill=%22%237db8ff%22 opacity=%220.59%22/%3E%3Ccircle cx=%22483%22 cy=%22623%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.59%22/%3E%3Ccircle cx=%22970%22 cy=%22542%22 r=%222.4%22 fill=%22%23ffffff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22363%22 cy=%22330%22 r=%221.44%22 fill=%22%23ffffff%22 opacity=%220.62%22/%3E%3Ccircle cx=%22295%22 cy=%22101%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%221.00%22/%3E%3Ccircle cx=%22642%22 cy=%22246%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.74%22/%3E%3Ccircle cx=%22515%22 cy=%22588%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22789%22 cy=%22154%22 r=%221.2%22 fill=%22%233d86ff%22 opacity=%220.52%22/%3E%3Ccircle cx=%22732%22 cy=%22238%22 r=%221.92%22 fill=%22%23ffffff%22 opacity=%220.66%22/%3E%3Ccircle cx=%22860%22 cy=%22198%22 r=%221.92%22 fill=%22%233d86ff%22 opacity=%220.96%22/%3E%3Ccircle cx=%22273%22 cy=%22493%22 r=%222.6%22 fill=%22%23bfe0ff%22 opacity=%220.62%22/%3E%3Ccircle cx=%22583%22 cy=%22679%22 r=%221%22 fill=%22%233d86ff%22 opacity=%220.51%22/%3E%3Ccircle cx=%22336%22 cy=%22401%22 r=%220.96%22 fill=%22%233d86ff%22 opacity=%220.72%22/%3E%3Ccircle cx=%22303%22 cy=%22740%22 r=%223.4%22 fill=%22%233d86ff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22386%22 cy=%2228%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.76%22/%3E%3Ccircle cx=%22836%22 cy=%22201%22 r=%223.12%22 fill=%22%23bfe0ff%22 opacity=%220.84%22/%3E%3Ccircle cx=%22400%22 cy=%22109%22 r=%220.8%22 fill=%22%23bfe0ff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22538%22 cy=%22609%22 r=%221.44%22 fill=%22%23bfe0ff%22 opacity=%220.90%22/%3E%3Ccircle cx=%22386%22 cy=%22716%22 r=%222.6%22 fill=%22%237db8ff%22 opacity=%220.97%22/%3E%3Ccircle cx=%22318%22 cy=%22778%22 r=%223.4%22 fill=%22%237db8ff%22 opacity=%220.93%22/%3E%3Ccircle cx=%22236%22 cy=%22361%22 r=%221%22 fill=%22%23bfe0ff%22 opacity=%220.56%22/%3E%3Ccircle cx=%22482%22 cy=%2210%22 r=%222.6%22 fill=%22%233d86ff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22770%22 cy=%2246%22 r=%222.6%22 fill=%22%23bfe0ff%22 opacity=%220.97%22/%3E%3Ccircle cx=%22267%22 cy=%2291%22 r=%222.6%22 fill=%22%23ffffff%22 opacity=%220.60%22/%3E%3Ccircle cx=%22840%22 cy=%22742%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.81%22/%3E%3Ccircle cx=%22695%22 cy=%22203%22 r=%223.12%22 fill=%22%237db8ff%22 opacity=%220.47%22/%3E%3Ccircle cx=%22930%22 cy=%22376%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.51%22/%3E%3Ccircle cx=%22225%22 cy=%22438%22 r=%221.6%22 fill=%22%237db8ff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22575%22 cy=%22270%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.58%22/%3E%3Ccircle cx=%22612%22 cy=%22686%22 r=%220.8%22 fill=%22%233d86ff%22 opacity=%220.83%22/%3E%3Ccircle cx=%22552%22 cy=%22498%22 r=%222.4%22 fill=%22%23bfe0ff%22 opacity=%220.62%22/%3E%3Ccircle cx=%22349%22 cy=%22327%22 r=%222.4%22 fill=%22%23bfe0ff%22 opacity=%220.61%22/%3E%3Ccircle cx=%22842%22 cy=%22132%22 r=%223.4%22 fill=%22%233d86ff%22 opacity=%220.76%22/%3E%3Ccircle cx=%22517%22 cy=%22533%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.66%22/%3E%3Ccircle cx=%22407%22 cy=%22232%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.45%22/%3E%3Ccircle cx=%22353%22 cy=%22337%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.66%22/%3E%3Ccircle cx=%22141%22 cy=%22453%22 r=%221.6%22 fill=%22%23ffffff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22431%22 cy=%22270%22 r=%221.44%22 fill=%22%237db8ff%22 opacity=%220.72%22/%3E%3Ccircle cx=%22789%22 cy=%22504%22 r=%223.12%22 fill=%22%237db8ff%22 opacity=%220.79%22/%3E%3Ccircle cx=%22685%22 cy=%22540%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.90%22/%3E%3Ccircle cx=%22220%22 cy=%22444%22 r=%221%22 fill=%22%23ffffff%22 opacity=%220.96%22/%3E%3Ccircle cx=%22688%22 cy=%22633%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.85%22/%3E%3Ccircle cx=%22549%22 cy=%22758%22 r=%221.6%22 fill=%22%233d86ff%22 opacity=%220.74%22/%3E%3Ccircle cx=%22909%22 cy=%22418%22 r=%221.44%22 fill=%22%23bfe0ff%22 opacity=%220.74%22/%3E%3Ccircle cx=%22260%22 cy=%22124%22 r=%220.8%22 fill=%22%23bfe0ff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22790%22 cy=%22492%22 r=%222.4%22 fill=%22%23ffffff%22 opacity=%220.70%22/%3E%3Ccircle cx=%22256%22 cy=%22557%22 r=%222.6%22 fill=%22%237db8ff%22 opacity=%220.97%22/%3E%3Ccircle cx=%22157%22 cy=%22461%22 r=%222.6%22 fill=%22%23bfe0ff%22 opacity=%220.56%22/%3E%3Ccircle cx=%22124%22 cy=%22494%22 r=%221.2%22 fill=%22%237db8ff%22 opacity=%220.91%22/%3E%3Ccircle cx=%22236%22 cy=%22208%22 r=%221.6%22 fill=%22%23ffffff%22 opacity=%220.95%22/%3E%3Ccircle cx=%22952%22 cy=%22751%22 r=%221.6%22 fill=%22%233d86ff%22 opacity=%220.99%22/%3E%3Ccircle cx=%22952%22 cy=%22698%22 r=%223.4%22 fill=%22%23ffffff%22 opacity=%220.48%22/%3E%3Ccircle cx=%22658%22 cy=%22557%22 r=%220.96%22 fill=%22%23ffffff%22 opacity=%220.81%22/%3E%3Ccircle cx=%22484%22 cy=%22659%22 r=%220.8%22 fill=%22%237db8ff%22 opacity=%221.00%22/%3E%3Ccircle cx=%22778%22 cy=%22780%22 r=%220.8%22 fill=%22%23ffffff%22 opacity=%220.84%22/%3E%3Ccircle cx=%22439%22 cy=%22475%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22933%22 cy=%22486%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.51%22/%3E%3Ccircle cx=%22671%22 cy=%22162%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.77%22/%3E%3Ccircle cx=%22850%22 cy=%22277%22 r=%221.92%22 fill=%22%233d86ff%22 opacity=%220.50%22/%3E%3Ccircle cx=%22328%22 cy=%22418%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.66%22/%3E%3Ccircle cx=%22887%22 cy=%22586%22 r=%222.4%22 fill=%22%233d86ff%22 opacity=%220.80%22/%3E%3Ccircle cx=%22413%22 cy=%22334%22 r=%220.96%22 fill=%22%23bfe0ff%22 opacity=%220.75%22/%3E%3Ccircle cx=%22836%22 cy=%22192%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.89%22/%3E%3Ccircle cx=%22324%22 cy=%22482%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.84%22/%3E%3Ccircle cx=%22873%22 cy=%22495%22 r=%222.4%22 fill=%22%237db8ff%22 opacity=%220.70%22/%3E%3Ccircle cx=%22981%22 cy=%22177%22 r=%221.2%22 fill=%22%233d86ff%22 opacity=%220.51%22/%3E%3Ccircle cx=%22910%22 cy=%22461%22 r=%221.92%22 fill=%22%23ffffff%22 opacity=%220.82%22/%3E%3Ccircle cx=%22679%22 cy=%22242%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.72%22/%3E%3Ccircle cx=%22998%22 cy=%22691%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.91%22/%3E%3Ccircle cx=%22434%22 cy=%22724%22 r=%221.2%22 fill=%22%237db8ff%22 opacity=%220.89%22/%3E%3Ccircle cx=%22324%22 cy=%2238%22 r=%221.6%22 fill=%22%23bfe0ff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22202%22 cy=%22360%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.57%22/%3E%3Ccircle cx=%22510%22 cy=%22500%22 r=%220.96%22 fill=%22%23ffffff%22 opacity=%220.55%22/%3E%3Ccircle cx=%22113%22 cy=%22452%22 r=%220.8%22 fill=%22%23bfe0ff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22308%22 cy=%22536%22 r=%220.8%22 fill=%22%23ffffff%22 opacity=%220.56%22/%3E%3Ccircle cx=%22962%22 cy=%22169%22 r=%222%22 fill=%22%23bfe0ff%22 opacity=%220.59%22/%3E%3Ccircle cx=%22916%22 cy=%229%22 r=%222.6%22 fill=%22%237db8ff%22 opacity=%220.58%22/%3E%3Ccircle cx=%22956%22 cy=%22240%22 r=%224.08%22 fill=%22%23ffffff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22480%22 cy=%2231%22 r=%221.6%22 fill=%22%23ffffff%22 opacity=%220.92%22/%3E%3Ccircle cx=%22546%22 cy=%22786%22 r=%222.6%22 fill=%22%23ffffff%22 opacity=%221.00%22/%3E%3Ccircle cx=%22733%22 cy=%22527%22 r=%221.2%22 fill=%22%233d86ff%22 opacity=%220.81%22/%3E%3Ccircle cx=%22122%22 cy=%22704%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.82%22/%3E%3Ccircle cx=%22372%22 cy=%22448%22 r=%223.12%22 fill=%22%237db8ff%22 opacity=%221.00%22/%3E%3Ccircle cx=%22831%22 cy=%22590%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.56%22/%3E%3Ccircle cx=%22440%22 cy=%22162%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.45%22/%3E%3Ccircle cx=%22174%22 cy=%22517%22 r=%221%22 fill=%22%233d86ff%22 opacity=%220.47%22/%3E%3Ccircle cx=%22994%22 cy=%220%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.64%22/%3E%3C/svg%3E") center / cover no-repeat;
+  transform-origin: var(--bx) var(--by);
+  animation: bexo-grains 1.8s cubic-bezier(0.1, 0.8, 0.2, 1) both;
 }
 
-@keyframes bexo-tunnel-flow {
-  from { transform: scale(0.92); }
-  to   { transform: scale(1.08); }
+.hero-dust::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1000 800%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Ccircle cx=%22327%22 cy=%22464%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.55%22/%3E%3Ccircle cx=%22463%22 cy=%22666%22 r=%222%22 fill=%22%233d86ff%22 opacity=%220.49%22/%3E%3Ccircle cx=%22645%22 cy=%22209%22 r=%221.92%22 fill=%22%237db8ff%22 opacity=%220.97%22/%3E%3Ccircle cx=%22840%22 cy=%22584%22 r=%220.96%22 fill=%22%233d86ff%22 opacity=%220.52%22/%3E%3Ccircle cx=%22918%22 cy=%22299%22 r=%221.2%22 fill=%22%237db8ff%22 opacity=%220.85%22/%3E%3Ccircle cx=%22999%22 cy=%22249%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.90%22/%3E%3Ccircle cx=%22638%22 cy=%22279%22 r=%221.92%22 fill=%22%237db8ff%22 opacity=%220.48%22/%3E%3Ccircle cx=%22814%22 cy=%22251%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22840%22 cy=%22372%22 r=%224.08%22 fill=%22%23ffffff%22 opacity=%220.77%22/%3E%3Ccircle cx=%22210%22 cy=%22398%22 r=%222%22 fill=%22%237db8ff%22 opacity=%220.96%22/%3E%3Ccircle cx=%22921%22 cy=%22485%22 r=%224.08%22 fill=%22%233d86ff%22 opacity=%220.50%22/%3E%3Ccircle cx=%22645%22 cy=%22262%22 r=%221.44%22 fill=%22%233d86ff%22 opacity=%220.76%22/%3E%3Ccircle cx=%22641%22 cy=%2243%22 r=%220.8%22 fill=%22%237db8ff%22 opacity=%220.52%22/%3E%3Ccircle cx=%22956%22 cy=%22333%22 r=%222.4%22 fill=%22%23bfe0ff%22 opacity=%220.73%22/%3E%3Ccircle cx=%22931%22 cy=%22122%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.88%22/%3E%3Ccircle cx=%22829%22 cy=%22275%22 r=%222.4%22 fill=%22%23ffffff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22114%22 cy=%22704%22 r=%222%22 fill=%22%237db8ff%22 opacity=%220.86%22/%3E%3Ccircle cx=%22784%22 cy=%22155%22 r=%221.92%22 fill=%22%23ffffff%22 opacity=%220.51%22/%3E%3Ccircle cx=%22364%22 cy=%22488%22 r=%220.96%22 fill=%22%23bfe0ff%22 opacity=%220.62%22/%3E%3Ccircle cx=%22832%22 cy=%2294%22 r=%222.6%22 fill=%22%233d86ff%22 opacity=%220.88%22/%3E%3Ccircle cx=%22650%22 cy=%22104%22 r=%221%22 fill=%22%237db8ff%22 opacity=%220.50%22/%3E%3Ccircle cx=%225%22 cy=%22368%22 r=%222%22 fill=%22%23bfe0ff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22669%22 cy=%22544%22 r=%224.08%22 fill=%22%23ffffff%22 opacity=%220.55%22/%3E%3Ccircle cx=%22875%22 cy=%22411%22 r=%221.2%22 fill=%22%23bfe0ff%22 opacity=%220.88%22/%3E%3Ccircle cx=%22159%22 cy=%2266%22 r=%221.2%22 fill=%22%237db8ff%22 opacity=%220.61%22/%3E%3Ccircle cx=%22461%22 cy=%22332%22 r=%220.96%22 fill=%22%23bfe0ff%22 opacity=%220.86%22/%3E%3Ccircle cx=%22614%22 cy=%22258%22 r=%221.92%22 fill=%22%233d86ff%22 opacity=%220.53%22/%3E%3Ccircle cx=%22713%22 cy=%22121%22 r=%224.08%22 fill=%22%23bfe0ff%22 opacity=%220.54%22/%3E%3Ccircle cx=%22464%22 cy=%22406%22 r=%220.96%22 fill=%22%23ffffff%22 opacity=%220.60%22/%3E%3Ccircle cx=%22912%22 cy=%22737%22 r=%220.8%22 fill=%22%23ffffff%22 opacity=%220.54%22/%3E%3Ccircle cx=%22852%22 cy=%22240%22 r=%221.92%22 fill=%22%233d86ff%22 opacity=%220.70%22/%3E%3Ccircle cx=%22481%22 cy=%22356%22 r=%222.4%22 fill=%22%23bfe0ff%22 opacity=%220.72%22/%3E%3Ccircle cx=%2228%22 cy=%22288%22 r=%220.8%22 fill=%22%233d86ff%22 opacity=%220.77%22/%3E%3Ccircle cx=%22234%22 cy=%22350%22 r=%223.4%22 fill=%22%233d86ff%22 opacity=%220.49%22/%3E%3Ccircle cx=%22367%22 cy=%22336%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.57%22/%3E%3Ccircle cx=%22272%22 cy=%22493%22 r=%222.6%22 fill=%22%233d86ff%22 opacity=%220.85%22/%3E%3Ccircle cx=%22969%22 cy=%22441%22 r=%221.92%22 fill=%22%233d86ff%22 opacity=%220.58%22/%3E%3Ccircle cx=%22232%22 cy=%2260%22 r=%220.8%22 fill=%22%23ffffff%22 opacity=%220.79%22/%3E%3Ccircle cx=%22281%22 cy=%22138%22 r=%221.6%22 fill=%22%23ffffff%22 opacity=%220.77%22/%3E%3Ccircle cx=%22863%22 cy=%22745%22 r=%221%22 fill=%22%23ffffff%22 opacity=%220.50%22/%3E%3Ccircle cx=%22426%22 cy=%22650%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22387%22 cy=%22783%22 r=%220.8%22 fill=%22%237db8ff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22100%22 cy=%22119%22 r=%221.6%22 fill=%22%23ffffff%22 opacity=%220.91%22/%3E%3Ccircle cx=%22459%22 cy=%22453%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.51%22/%3E%3Ccircle cx=%22657%22 cy=%2286%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.56%22/%3E%3Ccircle cx=%22706%22 cy=%22627%22 r=%222.4%22 fill=%22%23ffffff%22 opacity=%220.83%22/%3E%3Ccircle cx=%2258%22 cy=%22590%22 r=%220.8%22 fill=%22%233d86ff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22740%22 cy=%22260%22 r=%221.44%22 fill=%22%23bfe0ff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22458%22 cy=%22269%22 r=%220.96%22 fill=%22%23ffffff%22 opacity=%220.82%22/%3E%3Ccircle cx=%22889%22 cy=%22367%22 r=%221.44%22 fill=%22%237db8ff%22 opacity=%220.69%22/%3E%3Ccircle cx=%22341%22 cy=%22203%22 r=%221.2%22 fill=%22%237db8ff%22 opacity=%220.93%22/%3E%3Ccircle cx=%22495%22 cy=%22466%22 r=%221.44%22 fill=%22%233d86ff%22 opacity=%220.70%22/%3E%3Ccircle cx=%22425%22 cy=%22571%22 r=%220.96%22 fill=%22%23ffffff%22 opacity=%220.63%22/%3E%3Ccircle cx=%22607%22 cy=%22523%22 r=%221.2%22 fill=%22%23ffffff%22 opacity=%220.84%22/%3E%3Ccircle cx=%22876%22 cy=%22345%22 r=%221.92%22 fill=%22%233d86ff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22652%22 cy=%22191%22 r=%222.4%22 fill=%22%23ffffff%22 opacity=%220.87%22/%3E%3Ccircle cx=%2262%22 cy=%22488%22 r=%221.2%22 fill=%22%233d86ff%22 opacity=%220.87%22/%3E%3Ccircle cx=%22269%22 cy=%22395%22 r=%220.8%22 fill=%22%233d86ff%22 opacity=%220.61%22/%3E%3Ccircle cx=%22759%22 cy=%22606%22 r=%221.44%22 fill=%22%23ffffff%22 opacity=%220.47%22/%3E%3Ccircle cx=%22426%22 cy=%22758%22 r=%222%22 fill=%22%237db8ff%22 opacity=%220.90%22/%3E%3Ccircle cx=%22458%22 cy=%22170%22 r=%222%22 fill=%22%23ffffff%22 opacity=%220.73%22/%3E%3Ccircle cx=%22326%22 cy=%22385%22 r=%221.44%22 fill=%22%237db8ff%22 opacity=%220.56%22/%3E%3Ccircle cx=%22140%22 cy=%22215%22 r=%223.4%22 fill=%22%233d86ff%22 opacity=%220.93%22/%3E%3Ccircle cx=%22835%22 cy=%22619%22 r=%220.96%22 fill=%22%233d86ff%22 opacity=%220.60%22/%3E%3Ccircle cx=%22646%22 cy=%22580%22 r=%221.92%22 fill=%22%23ffffff%22 opacity=%220.71%22/%3E%3Ccircle cx=%22784%22 cy=%22566%22 r=%223.12%22 fill=%22%233d86ff%22 opacity=%220.64%22/%3E%3Ccircle cx=%22976%22 cy=%22475%22 r=%221.44%22 fill=%22%23ffffff%22 opacity=%220.46%22/%3E%3Ccircle cx=%2225%22 cy=%22280%22 r=%223.4%22 fill=%22%23ffffff%22 opacity=%220.50%22/%3E%3Ccircle cx=%22375%22 cy=%22761%22 r=%221%22 fill=%22%23ffffff%22 opacity=%220.95%22/%3E%3Ccircle cx=%2269%22 cy=%22355%22 r=%222%22 fill=%22%233d86ff%22 opacity=%220.68%22/%3E%3Ccircle cx=%22588%22 cy=%2281%22 r=%220.8%22 fill=%22%237db8ff%22 opacity=%220.65%22/%3E%3Ccircle cx=%22981%22 cy=%22203%22 r=%222.6%22 fill=%22%233d86ff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22885%22 cy=%22511%22 r=%222.4%22 fill=%22%23bfe0ff%22 opacity=%220.50%22/%3E%3Ccircle cx=%22661%22 cy=%22624%22 r=%221.92%22 fill=%22%23ffffff%22 opacity=%220.98%22/%3E%3Ccircle cx=%22692%22 cy=%22272%22 r=%223.12%22 fill=%22%23ffffff%22 opacity=%220.75%22/%3E%3Ccircle cx=%22932%22 cy=%22370%22 r=%220.96%22 fill=%22%233d86ff%22 opacity=%220.84%22/%3E%3Ccircle cx=%22444%22 cy=%22300%22 r=%224.08%22 fill=%22%23ffffff%22 opacity=%220.64%22/%3E%3Ccircle cx=%22499%22 cy=%22650%22 r=%220.8%22 fill=%22%23ffffff%22 opacity=%220.67%22/%3E%3Ccircle cx=%2227%22 cy=%22547%22 r=%220.8%22 fill=%22%23ffffff%22 opacity=%220.62%22/%3E%3Ccircle cx=%22296%22 cy=%2260%22 r=%222%22 fill=%22%233d86ff%22 opacity=%220.66%22/%3E%3Ccircle cx=%22891%22 cy=%22627%22 r=%221.92%22 fill=%22%237db8ff%22 opacity=%220.53%22/%3E%3C/svg%3E") center / cover no-repeat;
+  animation: bexo-grain-drift 9s ease-in-out infinite alternate;
 }
 
-@keyframes bexo-tunnel-ring {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.28);
-  }
-  20% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.75);
-  }
+@keyframes bexo-glow {
+  from { opacity: 1; transform: scale(0.2); }
+  to   { opacity: 0.55; transform: scale(1); }
 }
 
-/* ---------- Left: crisp white typography over deep navy ---------- */
+@keyframes bexo-puff {
+  from { opacity: 0; transform: scale(0.12); }
+  55%  { opacity: 1; }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bexo-drift {
+  from { transform: translate(0, 0) rotate(0deg) scale(1); }
+  to   { transform: translate(-2.5vw, 2vh) rotate(6deg) scale(1.07); }
+}
+
+@keyframes bexo-grains {
+  from { opacity: 0; transform: scale(0.4); }
+  40%  { opacity: 1; }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bexo-grain-drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-14px, 18px); }
+}
+
+/* ---------- Left: white type on deep navy ---------- */
 
 .hero-content {
   padding-right: 2.5rem;
@@ -149,12 +183,11 @@
   padding: 0.42rem 1rem;
   border: 1.5px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
-  background: rgba(3, 21, 41, 0.55);
+  background: rgba(4, 18, 47, 0.55);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--crisp-white);
+  color: var(--white);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -165,7 +198,7 @@
   font-size: clamp(4rem, 9vw, 7.5rem);
   font-weight: 900;
   line-height: 0.86;
-  color: var(--crisp-white);
+  color: var(--white);
   text-shadow: 0 10px 28px rgba(2, 10, 22, 0.55);
 }
 
@@ -176,10 +209,11 @@
   margin-top: 0.25rem;
   margin-left: clamp(1.5rem, 5vw, 4rem);
   padding: 0.06em 0.28em 0.1em;
-  background: var(--crisp-white);
-  color: var(--navy);
+  background: var(--white);
+  color: var(--ink);
   border-radius: 4px;
   box-shadow: 0 12px 28px rgba(2, 10, 22, 0.45);
+  text-shadow: none;
 }
 
 .hero-content > p {
@@ -208,13 +242,13 @@
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .hero-section .btn-bexo {
-  background: var(--crisp-white);
-  border: 2px solid var(--crisp-white);
-  color: var(--navy);
+  background: var(--white);
+  border: 2px solid var(--white);
+  color: var(--ink);
 }
 
 .hero-section .btn-bexo span {
@@ -224,8 +258,7 @@
 
 .hero-section .btn-bexo:hover {
   background: transparent;
-  border-color: var(--crisp-white);
-  color: var(--crisp-white);
+  color: var(--white);
 }
 
 .hero-section .btn-bexo:hover span {
@@ -233,20 +266,20 @@
 }
 
 .hero-section .btn-outline-bexo {
-  background: rgba(3, 21, 41, 0.45);
+  background: rgba(4, 18, 47, 0.45);
   border: 2px solid rgba(255, 255, 255, 0.6);
-  color: var(--crisp-white);
+  color: var(--white);
 }
 
 .hero-section .btn-outline-bexo:hover {
-  background: var(--crisp-white);
-  border-color: var(--crisp-white);
-  color: var(--navy);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
 }
 
 .hero-section .btn-bexo:focus-visible,
 .hero-section .btn-outline-bexo:focus-visible {
-  outline: 3px solid var(--crisp-white);
+  outline: 3px solid var(--white);
   outline-offset: 3px;
 }
 
@@ -260,7 +293,7 @@
 
 .hero-stats > div {
   padding-left: 0.9rem;
-  border-left: 2px solid var(--crisp-white);
+  border-left: 2px solid var(--white);
 }
 
 .hero-stats strong {
@@ -268,7 +301,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--crisp-white);
+  color: var(--white);
 }
 
 .hero-stats span {
@@ -276,7 +309,7 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* ---------- Right: shoe emerging from the speed-tunnel core ---------- */
+/* ---------- Right: the shoe in the powder burst ---------- */
 
 .hero-image-wrapper {
   position: relative;
@@ -286,23 +319,19 @@
   justify-content: center;
 }
 
-/* Bright white & royal core lens directly behind the shoe */
+/* soft light behind the shoe, so it lifts off the powder */
 .hero-image-bg {
   position: absolute;
   top: 50%;
   left: 52%;
-  width: min(82%, 440px);
+  width: min(86%, 470px);
   aspect-ratio: 1;
   border-radius: 50%;
+  border: 2px solid transparent;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28) 0%, rgba(143, 195, 255, 0.1) 50%, transparent 72%);
   transform: translate(-50%, -50%);
-  border: 2px solid rgba(255, 255, 255, 0.36);
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 52%, transparent 72%);
-  box-shadow: 0 0 50px rgba(255, 255, 255, 0.14);
-  pointer-events: none;
 }
 
-/* Grounded dark shadow under the shoe */
 .hero-image-wrapper::after {
   content: "";
   position: absolute;
@@ -311,25 +340,26 @@
   width: 72%;
   height: 40px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(1, 7, 16, 0.88), transparent 72%);
+  background: radial-gradient(ellipse at center, rgba(1, 7, 16, 0.85), transparent 72%);
   transform: translateX(-50%);
   filter: blur(12px);
 }
 
+/* the shoe slams in with the burst, then floats */
 .hero-shoe-stage {
   position: relative;
   z-index: 2;
   width: 114%;
   margin-left: -2%;
-  animation: bexo-enter 1s cubic-bezier(0.18, 0.86, 0.24, 1) 0.1s both;
+  animation: bexo-slam 0.9s cubic-bezier(0.15, 0.9, 0.25, 1.15) 0.05s both;
 }
 
 .hero-shoe-image {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 30px 38px rgba(1, 7, 16, 0.72));
-  animation: bexo-float 6.5s ease-in-out 1.1s infinite;
+  filter: drop-shadow(0 30px 38px rgba(1, 7, 16, 0.7));
+  animation: bexo-float 6.5s ease-in-out 1s infinite;
 }
 
 .hero-image-label {
@@ -338,9 +368,9 @@
   right: 0;
   bottom: 6%;
   padding: 0.9rem 1.35rem;
-  border: 2px solid var(--crisp-white);
+  border: 2px solid var(--white);
   border-radius: 1rem;
-  background: var(--crisp-white);
+  background: var(--white);
   box-shadow: 0 18px 36px rgba(1, 7, 16, 0.45);
 }
 
@@ -358,12 +388,12 @@
   font-size: 1.6rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--navy);
+  color: var(--ink);
 }
 
-@keyframes bexo-enter {
-  from { opacity: 0; transform: translate(8%, 3%) scale(0.84); }
-  to   { opacity: 1; transform: none; }
+@keyframes bexo-slam {
+  from { opacity: 0; transform: scale(0.5); filter: blur(10px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
 }
 
 @keyframes bexo-float {
@@ -375,23 +405,26 @@
 
 @media (max-width: 991.98px) {
   .hero-section {
-    --tunnel-x: 50%;
-    --tunnel-y: 74%;
+    --bx: 50%;
+    --by: 72%;
     display: block;
     min-height: 0;
     padding: 3.5rem 0 4rem;
   }
 
-  .hero-cloud--teal,
-  .hero-cloud--magenta,
-  .hero-cloud--violet {
-    width: 20rem;
-    height: 20rem;
+  /* text is on top, so the dark fade runs top to bottom */
+  .hero-bg::after {
+    background: linear-gradient(180deg, rgba(4, 18, 47, 0.95) 0%, rgba(4, 18, 47, 0.75) 46%, transparent 76%);
   }
+
+  .hero-cloud--teal       { --w: 96vw; --ox: -22vw; --oy: -8vh; }
+  .hero-cloud--magenta    { --w: 90vw; --ox: -14vw; --oy: 10vh; }
+  .hero-cloud--violet     { --w: 86vw; --ox: 20vw;  --oy: 8vh; }
+  .hero-cloud--teal-left  { --w: 70vw; --ox: 16vw;  --oy: -14vh; }
 
   .hero-image-bg {
     left: 50%;
-    width: min(76%, 350px);
+    width: min(80%, 360px);
   }
 
   .hero-content {
@@ -424,13 +457,6 @@
     min-height: 380px;
   }
 
-  .hero-cloud--teal,
-  .hero-cloud--magenta,
-  .hero-cloud--violet {
-    width: 16rem;
-    height: 16rem;
-  }
-
   .hero-shoe-stage {
     width: 106%;
   }
@@ -444,9 +470,13 @@
   }
 }
 
+/* no motion: the powder is shown as a still image */
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg::after,
+  .hero-bg::before,
   .hero-cloud,
+  .hero-cloud::before,
+  .hero-dust,
+  .hero-dust::after,
   .hero-shoe-stage,
   .hero-shoe-image {
     animation: none;
@@ -457,97 +487,1532 @@
   }
 }
 
-//------------------about---------
 
+/* ---------- Hover: the shoe wakes up ----------
+   Uses the independent CSS properties scale / rotate / translate, so these effects
+   work together with the animations above instead of fighting them.
+   The background reacts through :has(), which all current browsers support. */
 
-.about-section {
-  padding: 90px 0;
-  background: #ffffff;
+.hero-shoe-stage {
+  cursor: pointer;
+  transition:
+    scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    rotate 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+    translate 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25);
 }
 
-.about-image {
+.hero-shoe-image {
+  transition: filter 0.5s;
+}
+
+.hero-cloud {
+  transition: scale 1s cubic-bezier(0.2, 0.8, 0.2, 1), rotate 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s;
+}
+
+.hero-dust {
+  transition: scale 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s;
+}
+
+.hero-bg::before {
+  transition: scale 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s;
+}
+
+.hero-image-bg {
+  transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.5s, box-shadow 0.5s;
+}
+
+.hero-image-label {
+  transition: translate 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2), background-color 0.3s, border-color 0.3s;
+}
+
+.hero-image-label span,
+.hero-image-label strong {
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  /* the shoe: tilts up, grows, and glows */
+  .hero-shoe-stage:hover {
+    scale: 1.07;
+    rotate: -5deg;
+    translate: -1.5% -2%;
+  }
+
+  .hero-shoe-stage:hover .hero-shoe-image {
+    filter:
+      drop-shadow(0 40px 46px rgba(1, 7, 16, 0.75))
+      drop-shadow(0 0 34px rgba(143, 195, 255, 0.85))
+      saturate(1.12);
+  }
+
+  /* the powder: surges outward from the shoe, spins, and turns icier */
+  .hero-section:has(.hero-shoe-stage:hover) .hero-cloud {
+    scale: 1.22;
+    filter: brightness(1.3) hue-rotate(-14deg) saturate(1.2);
+  }
+
+  .hero-section:has(.hero-shoe-stage:hover) .hero-cloud--teal      { rotate: -10deg; }
+  .hero-section:has(.hero-shoe-stage:hover) .hero-cloud--magenta   { rotate: 8deg; }
+  .hero-section:has(.hero-shoe-stage:hover) .hero-cloud--violet    { rotate: -6deg; }
+  .hero-section:has(.hero-shoe-stage:hover) .hero-cloud--teal-left { rotate: 12deg; }
+
+  .hero-section:has(.hero-shoe-stage:hover) .hero-dust {
+    scale: 1.18;
+    filter: brightness(1.5);
+  }
+
+  .hero-section:has(.hero-shoe-stage:hover) .hero-bg::before {
+    scale: 1.35;
+    filter: brightness(1.5);
+  }
+
+  /* a lit ring appears behind the shoe */
+  .hero-section:has(.hero-shoe-stage:hover) .hero-image-bg {
+    scale: 1.3;
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 80px rgba(143, 195, 255, 0.6);
+  }
+
+  /* the label card lifts and turns blue */
+  .hero-section:has(.hero-shoe-stage:hover) .hero-image-label {
+    translate: 0 -10px;
+    background-color: var(--royal);
+    border-color: var(--royal);
+  }
+
+  .hero-section:has(.hero-shoe-stage:hover) .hero-image-label span {
+    color: #cfe6ff;
+  }
+
+  .hero-section:has(.hero-shoe-stage:hover) .hero-image-label strong {
+    color: var(--white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shoe-stage,
+  .hero-shoe-image,
+  .hero-cloud,
+  .hero-dust,
+  .hero-bg::before,
+  .hero-image-bg,
+  .hero-image-label {
+    transition: none;
+  }
+}
+
+// BEXO — About section (SCSS)
+// Scroll-driven animations + redesigned left showcase + no overlay card or text on the photo.
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Variables ----------
+
+$ink: #04122f;
+$navy: #0a2f7a;
+$royal: #1b56c8;
+$sky: #8fc3ff;
+$ice: #eaf3ff;
+
+$font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$font-body: "DM Sans", system-ui, sans-serif;
+
+$frame: 22px;
+$bp-tablet: 991.98px;
+$bp-phone: 575.98px;
+
+// ---------- Mixins ----------
+
+@mixin tablet-down {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin phone-down {
+  @media (max-width: $bp-phone) {
+    @content;
+  }
+}
+
+@mixin scroll-enabled {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @content;
+    }
+  }
+}
+
+@mixin scroll-anim($name, $start: "entry 0%", $end: "entry 60%", $ease: linear) {
+  animation: $name $ease both;
+  animation-timeline: view();
+  animation-range: #{$start} #{$end};
+}
+
+@mixin display-text($size, $weight: 900) {
+  font-family: $font-display;
+  font-size: $size;
+  font-weight: $weight;
+}
+
+// ---------- Section ----------
+
+.about-section {
+  --frame: #{$frame};
+
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  border-radius: 12px;
-  height: 430px;
-  background: #f2f4f7;
+  padding: 7rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, $ice 100%);
+  color: $ink;
+  font-family: $font-body;
+
+  @include tablet-down {
+    padding: 5rem 0;
+  }
+
+  @include phone-down {
+    --frame: 14px;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  // Soft ghost "BEXO" watermark behind everything
+  &::before {
+    content: "BEXO";
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 0;
+    @include display-text(clamp(12rem, 32vw, 30rem));
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    color: rgba($royal, 0.05);
+    -webkit-text-stroke: 2px rgba($royal, 0.14);
+    transform: translate(-4%, -50%);
+    pointer-events: none;
+    will-change: transform, opacity;
+
+    @include scroll-enabled {
+      @include scroll-anim(bexo-ghost, "cover 0%", "cover 100%");
+    }
+  }
+
+  // Ambient radial glows drifting on scroll
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: -10%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 88% 12%, rgba($royal, 0.14), transparent 38%),
+      radial-gradient(circle at 6% 96%, rgba($sky, 0.3), transparent 36%);
+
+    @include scroll-enabled {
+      @include scroll-anim(bexo-glow-drift, "cover 0%", "cover 100%");
+    }
+  }
+}
+
+// ---------- Photo (Left Showcase, Clean Image) ----------
+
+.about-section .about-image {
+  position: relative;
+  padding: 1.5rem 1.75rem 2rem 1.5rem;
+  perspective: 1200px;
+
+  @include tablet-down {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  @include scroll-enabled {
+    @include scroll-anim(bexo-parallax, "cover 0%", "cover 100%");
+  }
+
+  // Slanted gradient backdrop card behind the sneaker
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 1.5rem 0.5rem 0.5rem 2rem;
+    border-radius: 3.5rem 0 3.5rem 0;
+    background: linear-gradient(145deg, $royal 0%, $navy 65%, $ink 100%);
+    box-shadow: 0 25px 50px rgba($royal, 0.28);
+    transform: rotate(-4deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+
+    @include scroll-enabled {
+      @include scroll-anim(
+        bexo-card-tilt,
+        "entry 15%",
+        "entry 85%",
+        cubic-bezier(0.22, 1.2, 0.36, 1)
+      );
+    }
+  }
+
+  // Dot-grid accent in the top-left corner
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    width: 42%;
+    height: 36%;
+    border-radius: 2rem 0 2rem 0;
+    background-image: radial-gradient(rgba($royal, 0.38) 1.5px, transparent 1.5px);
+    background-size: 12px 12px;
+    pointer-events: none;
+
+    @include scroll-enabled {
+      @include scroll-anim(bexo-block-grow, "entry 25%", "entry 85%");
+    }
+  }
+
+  img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 620px;
+    object-fit: cover;
+    border-radius: 3.5rem 0 3.5rem 0;
+    border: 3px solid #ffffff;
+    box-shadow: 0 28px 56px rgba($ink, 0.24);
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: clip-path, transform;
+
+    @include scroll-enabled {
+      @include scroll-anim(bexo-photo, "entry 0%", "entry 75%");
+    }
+  }
+
+  &:hover {
+    &::before {
+      transform: rotate(-1.5deg) translate(4px, 4px);
+    }
+
+    img {
+      transform: translateY(-4px) scale(1.015);
+    }
+  }
+}
+
+.about-section .about-image-label {
+  display: none;
+}
+
+// ---------- Text ----------
+
+.about-section .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: $royal;
+
+  &::before {
+    content: "";
+    width: 2.5rem;
+    height: 2px;
+    background: $royal;
+    transform-origin: left center;
+
+    @include scroll-enabled {
+      @include scroll-anim(bexo-line-draw, "entry 0%", "entry 55%");
+    }
+  }
+
+  @include scroll-enabled {
+    @include scroll-anim(bexo-rise, "entry 0%", "entry 50%");
+  }
+}
+
+.about-section .about-title {
+  margin: 0 0 1.5rem;
+  @include display-text(clamp(3rem, 6.4vw, 5.4rem));
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: $ink;
+
+  @include scroll-enabled {
+    @include scroll-anim(bexo-title-reveal, "entry 5%", "entry 60%");
+  }
+
+  span {
+    display: block;
+    width: fit-content;
+    padding-right: 0.08em;
+    background: linear-gradient(90deg, $navy, $royal 55%, #3f9bf0);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    @include scroll-enabled {
+      @include scroll-anim(bexo-wipe, "entry 18%", "entry 88%");
+    }
+  }
+}
+
+.about-section .about-description {
+  max-width: 32rem;
+  margin-bottom: 2.25rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba($ink, 0.74);
+
+  @include tablet-down {
+    max-width: none;
+  }
+
+  @include scroll-enabled {
+    @include scroll-anim(bexo-blur-rise, "entry 10%", "entry 68%");
+  }
+}
+
+// ---------- Feature cards ----------
+
+.about-section .about-features {
+  counter-reset: feat;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 34rem;
+  perspective: 900px;
+
+  @include tablet-down {
+    max-width: none;
+  }
+
+  @include phone-down {
+    grid-template-columns: 1fr;
+  }
+
+  > div {
+    counter-increment: feat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    padding: 1.25rem 1.1rem 1.15rem;
+    background: #fff;
+    border: 1px solid rgba($royal, 0.16);
+    border-radius: 1.1rem;
+    box-shadow: 0 10px 28px rgba($navy, 0.08);
+    transition:
+      translate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      box-shadow 0.3s,
+      border-color 0.3s;
+
+    @include phone-down {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    &::after {
+      content: "0" counter(feat);
+      position: absolute;
+      top: 0.8rem;
+      right: 1rem;
+      @include display-text(1.5rem, 800);
+      line-height: 1;
+      color: rgba($royal, 0.2);
+    }
+
+    &:hover {
+      translate: 0 -6px;
+      border-color: $royal;
+      box-shadow: 0 22px 40px rgba($royal, 0.22);
+
+      i {
+        rotate: -8deg;
+        scale: 1.1;
+      }
+    }
+
+    @include scroll-enabled {
+      @for $i from 1 through 3 {
+        &:nth-child(#{$i}) {
+          $start: ($i - 1) * 10%;
+          $end: 58% + ($i - 1) * 10%;
+
+          @include scroll-anim(bexo-card-flip, "entry #{$start}", "entry #{$end}");
+
+          i {
+            @include scroll-anim(bexo-icon-pop, "entry #{$start + 15%}", "entry #{$end + 10%}");
+          }
+        }
+      }
+    }
+  }
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, $royal, $navy);
+    color: #fff;
+    font-size: 1.35rem;
+    transition: rotate 0.3s, scale 0.3s;
+  }
+
+  span {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: $ink;
+  }
+}
+
+// ---------- Button ----------
+
+.about-section .btn-bexo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 1.9rem;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $royal 50%, $ink 50%) 100% 0 / 200% 100%;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-position 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.45s,
+    translate 0.3s;
+
+  &:hover {
+    background-position: 0 0;
+    border-color: $royal;
+    color: #fff;
+    translate: 4px 0;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $royal;
+    outline-offset: 3px;
+  }
+
+  @include scroll-enabled {
+    @include scroll-anim(bexo-pill-in, "entry 15%", "entry 80%");
+  }
+}
+
+// ---------- Keyframes ----------
+
+@keyframes bexo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bexo-blur-rise {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@keyframes bexo-title-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(55px) skewY(2.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bexo-line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bexo-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-20px);
+    background-position: 100% 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    background-position: 0% 0;
+  }
+}
+
+@keyframes bexo-photo {
+  from {
+    clip-path: inset(100% 0 0 0 round 3.5rem 0 3.5rem 0);
+    transform: scale(1.22) rotateX(6deg);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 3.5rem 0 3.5rem 0);
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes bexo-parallax {
+  from {
+    transform: translateY(45px);
+  }
+  to {
+    transform: translateY(-45px);
+  }
+}
+
+@keyframes bexo-card-tilt {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes bexo-block-grow {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes bexo-card-flip {
+  from {
+    opacity: 0;
+    transform: translateY(44px) rotateX(-18deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bexo-icon-pop {
+  0% {
+    transform: scale(0.4) rotate(-25deg);
+  }
+  70% {
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes bexo-pill-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bexo-ghost {
+  0% {
+    opacity: 0.4;
+    transform: translate(10%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.4;
+    transform: translate(-18%, -50%) scale(1.04);
+  }
+}
+
+@keyframes bexo-glow-drift {
+  from {
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    transform: translateY(30px) scale(1.05);
+  }
+}
+
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Local Tokens ----------
+
+$ink: #04122f;
+$navy: #0a2f7a;
+$royal: #1b56c8;
+$sky: #8fc3ff;
+$surface: #f5f8fc;
+$card-bg: #ffffff;
+
+$font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$font-body: "DM Sans", system-ui, sans-serif;
+$bp-phone: 575.98px;
+
+@mixin phone-down {
+  @media (max-width: $bp-phone) {
+    @content;
+  }
+}
+
+@mixin scroll-enabled {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @content;
+    }
+  }
+}
+
+@mixin scroll-anim($name, $start: "entry 0%", $end: "entry 65%") {
+  animation: $name linear both;
+  animation-timeline: view();
+  animation-range: #{$start} #{$end};
+}
+
+// ---------- Editorial Lookbook Section ----------
+
+.categories-section.cat-editorial {
+  position: relative;
+  padding: 5.5rem 0;
+  background: $surface;
+  color: $ink;
+  font-family: $font-body;
+
+  @include phone-down {
+    padding: 3.5rem 0;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+
+    @include phone-down {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: $royal;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0.45rem 0 0.35rem;
+      font-family: $font-display;
+      font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: $ink;
+
+      @include phone-down {
+        font-size: 2rem;
+      }
+    }
+
+    p {
+      margin: 0;
+      color: rgba($ink, 0.68);
+      font-size: 0.98rem;
+    }
+  }
+
+  .view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.2rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba($ink, 0.16);
+    background: $card-bg;
+    color: $ink;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+    span {
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      background: $ink;
+      border-color: $ink;
+      color: #ffffff;
+
+      span {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+// ---------- Pinterest / Editorial Poster Cards ----------
+
+.categories-section.cat-editorial .category-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: $card-bg;
+  box-shadow: 0 14px 32px rgba($ink, 0.08);
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.4s ease;
+
+  // Editorial index badge in top-right corner
+  &::before {
+    content: attr(data-index);
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 3;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba($ink, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-family: $font-display;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba($navy, 0.18);
+
+    .category-image img {
+      transform: scale(1.08);
+    }
+
+    .category-meta span {
+      color: $sky;
+      transform: translateX(4px);
+    }
+  }
+
+  @include scroll-enabled {
+    @for $i from 1 through 4 {
+      &:nth-child(#{$i}) {
+        $start: ($i - 1) * 6%;
+        $end: 55% + ($i - 1) * 6%;
+        @include scroll-anim(cat-pin-rise, "entry #{$start}", "entry #{$end}");
+      }
+    }
+  }
+}
+
+.categories-section.cat-editorial .category-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  overflow: hidden;
+  background: #e3ebf5;
+
+  @include phone-down {
+    aspect-ratio: 4 / 5;
+  }
+
+  // Dark bottom gradient for crisp white lookbook type
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 42%,
+      rgba($ink, 0.25) 68%,
+      rgba($ink, 0.88) 100%
+    );
+    pointer-events: none;
+  }
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-
-  &:hover img {
-    transform: scale(1.05);
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
 
-.about-image-label {
+.categories-section.cat-editorial .category-meta {
   position: absolute;
-  bottom: 25px;
-  left: 25px;
-  display: flex;
-  flex-direction: column;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 1.15rem 1.1rem;
   color: #ffffff;
 
-  strong {
-    font-size: 38px;
-    font-weight: 800;
+  @include phone-down {
+    padding: 0.85rem 0.8rem;
+  }
+
+  h5 {
+    margin: 0 0 0.2rem;
+    font-family: $font-display;
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #ffffff;
+
+    @include phone-down {
+      font-size: 1.3rem;
+    }
   }
 
   span {
-    font-size: 11px;
-    letter-spacing: 2px;
+    display: inline-block;
+    color: rgba(#ffffff, 0.88);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: color 0.25s ease, transform 0.25s ease;
+
+    @include phone-down {
+      font-size: 0.7rem;
+    }
   }
 }
 
-.about-title {
-  margin: 15px 0 20px;
-  color: #001F5B;
-  font-size: clamp(30px, 4vw, 46px);
-  font-weight: 800;
-  line-height: 1.2;
-
-  span {
-    color: #0057D9;
+@keyframes cat-pin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.about-description {
-  color: #64748b;
-  font-size: 16px;
-  line-height: 1.8;
-  max-width: 520px;
+
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Local Tokens ----------
+
+$bs-ink: #04122f;
+$bs-navy: #0a2f7a;
+$bs-royal: #1b56c8;
+$bs-sky: #8fc3ff;
+$bs-surface: #f8faff;
+$bs-card-bg: #ffffff;
+
+$bs-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$bs-font-body: "DM Sans", system-ui, sans-serif;
+$bs-phone: 575.98px;
+
+@mixin bs-phone-down {
+  @media (max-width: $bs-phone) {
+    @content;
+  }
 }
 
-.about-features {
+@mixin bs-scroll-enabled {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @content;
+    }
+  }
+}
+
+@mixin bs-scroll-anim($name, $start: "entry 0%", $end: "entry 65%") {
+  animation: $name linear both;
+  animation-timeline: view();
+  animation-range: #{$start} #{$end};
+}
+
+// ---------- Best Sellers Section ----------
+
+.bestsellers-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5.5rem 0;
+  background: linear-gradient(180deg, $bs-surface 0%, #eaf3ff 100%);
+  color: $bs-ink;
+  font-family: $bs-font-body;
+
+  @include bs-phone-down {
+    padding: 3.5rem 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-heading {
+    margin-bottom: 2.5rem;
+
+    h2 {
+      margin: 0 0 0.35rem;
+      font-family: $bs-font-display;
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: $bs-ink;
+
+      @include bs-scroll-enabled {
+        @include bs-scroll-anim(bs-rise, "entry 0%", "entry 55%");
+      }
+    }
+
+    p {
+      margin: 0;
+      color: rgba($bs-ink, 0.68);
+      font-size: 0.98rem;
+
+      @include bs-scroll-enabled {
+        @include bs-scroll-anim(bs-rise, "entry 5%", "entry 65%");
+      }
+    }
+  }
+}
+
+// ---------- Product Card ----------
+
+.product-card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 25px;
+  height: 100%;
+  padding: 0.85rem;
+  border: 1px solid rgba($bs-royal, 0.14);
+  border-radius: 1.15rem;
+  background: $bs-card-bg;
+  box-shadow: 0 12px 28px rgba($bs-navy, 0.07);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
 
-  div {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #001F3F;
-    font-weight: 600;
+  &:hover {
+    transform: translateY(-7px);
+    border-color: $bs-royal;
+    box-shadow: 0 20px 42px rgba($bs-navy, 0.14);
+
+    .product-image img {
+      transform: scale(1.06);
+    }
   }
 
-  i {
-    color: #0057D9;
-    font-size: 21px;
+  @include bs-scroll-enabled {
+    @include bs-scroll-anim(bs-card-in, "entry 0%", "entry 70%");
   }
 }
 
-@media (max-width: 991px) {
-  .about-section {
-    padding: 60px 0;
+.product-image {
+  aspect-ratio: 4 / 4;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #f1f5fb;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 0.35rem 0.35rem;
+
+  h5 {
+    margin: 0 0 0.4rem;
+    font-family: $bs-font-display;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $bs-ink;
   }
 
-  .about-image {
-    height: 350px;
+  .product-price {
+    margin: 0 0 1.1rem;
+    color: $bs-royal;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .btn-bexo {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0.65rem 1.15rem;
+    border-radius: 999px;
+    border: 1.5px solid $bs-ink;
+    background: $bs-ink;
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      background: $bs-royal;
+      border-color: $bs-royal;
+      color: #ffffff;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $bs-royal;
+      outline-offset: 3px;
+    }
+  }
+}
+
+// ---------- Keyframes ----------
+
+@keyframes bs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bs-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+//------new arrival section-----//
+
+/* =================================
+   NEW ARRIVALS SECTION
+================================= */
+
+.new-arrivals-section {
+  padding: 85px 0;
+  background: #f8faff;
+}
+
+.new-arrivals-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 35px;
+}
+
+.new-arrivals-heading h2 {
+  margin: 10px 0;
+  color: #001F5B;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.new-arrivals-heading p {
+  margin: 0;
+  color: #718096;
+}
+
+/* Promotional banner */
+
+.new-arrivals-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 350px;
+  overflow: hidden;
+  padding: 55px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #001F5B, #0057D9);
+  color: #ffffff;
+}
+
+.new-arrivals-content {
+  position: relative;
+  z-index: 2;
+  max-width: 470px;
+}
+
+.new-arrivals-content > span {
+  color: #bdeefa;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.new-arrivals-content h3 {
+  margin: 18px 0;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.new-arrivals-content p {
+  margin-bottom: 25px;
+  color: #e1edff;
+  line-height: 1.7;
+}
+
+.new-arrivals-btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #003399;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.new-arrivals-btn:hover {
+  background: #bdeefa;
+  transform: translateY(-3px);
+}
+
+/* Decorative BEXO text */
+
+.new-arrivals-decoration {
+  position: absolute;
+  right: 5%;
+  bottom: -65px;
+  color: rgba(255, 255, 255, 0.09);
+  font-size: clamp(120px, 22vw, 280px);
+  font-weight: 900;
+  letter-spacing: -15px;
+  pointer-events: none;
+}
+
+/* Responsive */
+
+@media (max-width: 575px) {
+  .new-arrivals-section {
+    padding: 55px 0;
+  }
+
+  .new-arrivals-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .new-arrivals-heading h2 {
+    font-size: 29px;
+  }
+
+  .new-arrivals-banner {
+    min-height: 320px;
+    padding: 30px 24px;
+  }
+
+  .new-arrivals-decoration {
+    right: 0;
+    bottom: -25px;
+    font-size: 110px;
+  }
+}
+//---customer review section---//
+
+/* =================================
+   CUSTOMER REVIEWS
+================================= */
+
+.reviews-section {
+  padding: 85px 0;
+  background: #ffffff;
+}
+
+.reviews-heading {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.reviews-heading h2 {
+  margin: 12px 0;
+  color: #001F5B;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.reviews-heading p {
+  color: #718096;
+}
+
+/* Review card */
+
+.review-card {
+  height: 100%;
+  padding: 30px;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: #0057D9;
+  box-shadow: 0 15px 35px rgba(0, 40, 100, 0.08);
+}
+
+.review-stars {
+  margin-bottom: 18px;
+  color: #f5a623;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.review-card > p {
+  min-height: 85px;
+  color: #526174;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Customer information */
+
+.review-customer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.customer-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #0057D9;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.review-customer strong {
+  display: block;
+  color: #001F3F;
+  font-size: 14px;
+}
+
+.review-customer span {
+  color: #8995a5;
+  font-size: 11px;
+}
+
+@media (max-width: 575px) {
+  .reviews-section {
+    padding: 55px 0;
+  }
+
+  .reviews-heading h2 {
+    font-size: 28px;
+  }
+
+  .review-card {
+    padding: 22px;
+  }
+}
+//-------------footer-----------
+
+/* =================================
+   BEXO FOOTER
+================================= */
+
+.bexo-footer {
+  padding: 70px 0 0;
+  background: #001F5B;
+  color: #ffffff;
+}
+
+.footer-main {
+  padding-bottom: 50px;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #168BFF;
+}
+
+.footer-description {
+  max-width: 330px;
+  color: #bdcbe0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.bexo-footer h5 {
+  margin: 8px 0 22px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bexo-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bexo-footer ul li {
+  margin-bottom: 14px;
+}
+
+.bexo-footer ul li a {
+  color: #bdcbe0;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.bexo-footer ul li a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+/* Social icons */
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.footer-socials a:hover {
+  background: #0057D9;
+  border-color: #0057D9;
+  transform: translateY(-3px);
+}
+
+/* Contact details */
+
+.footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: #bdcbe0;
+  font-size: 13px;
+}
+
+.footer-contact i {
+  color: #168BFF;
+  font-size: 17px;
+}
+
+/* Bottom bar */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #bdcbe0;
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 575px) {
+  .bexo-footer {
+    padding-top: 50px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
   }
 }

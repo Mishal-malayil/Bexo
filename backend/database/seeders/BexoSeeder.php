@@ -11,7 +11,7 @@ class BexoSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Create categories
+        // 1. Create or update the four active categories
         $categories = [
             [
                 'name' => 'Shoes',
@@ -19,24 +19,14 @@ class BexoSeeder extends Seeder
                 'description' => 'Fashionable and comfortable shoes',
             ],
             [
-                'name' => 'Sandals',
-                'slug' => 'sandals',
-                'description' => 'Stylish sandals for everyday use',
-            ],
-            [
-                'name' => 'Watches',
-                'slug' => 'watches',
-                'description' => 'Modern and classic watches',
+                'name' => 'Chappals',
+                'slug' => 'chappals',
+                'description' => 'Comfortable and stylish chappals',
             ],
             [
                 'name' => 'Sunglasses',
                 'slug' => 'sunglasses',
                 'description' => 'Trendy sunglasses',
-            ],
-            [
-                'name' => 'Bags',
-                'slug' => 'bags',
-                'description' => 'Fashion and travel bags',
             ],
             [
                 'name' => 'Bracelets',
@@ -52,7 +42,38 @@ class BexoSeeder extends Seeder
             );
         }
 
-        // 2. Create products
+        // 2. Rename the existing Sandals category
+        $oldSandals = Category::where('slug', 'sandals')->first();
+
+        if ($oldSandals) {
+            $chappals = Category::where('slug', 'chappals')->first();
+
+            if ($chappals) {
+                Product::where('category_id', $oldSandals->id)
+                    ->update(['category_id' => $chappals->id]);
+
+                $oldSandals->delete();
+            } else {
+                $oldSandals->update([
+                    'name' => 'Chappals',
+                    'slug' => 'chappals',
+                    'description' => 'Comfortable and stylish chappals',
+                    'is_active' => true,
+                ]);
+            }
+        }
+
+        // 3. Deactivate Bags and Watches
+        Category::whereIn('slug', ['bags', 'watches'])
+            ->update(['is_active' => false]);
+
+        // 4. Update existing Sandals product category
+        Product::where('slug', 'brown-casual-sandals')
+            ->update([
+                'category_id' => Category::where('slug', 'chappals')->value('id')
+            ]);
+
+        // 5. Create or update sample products
         $products = [
             [
                 'category' => 'shoes',
@@ -75,24 +96,14 @@ class BexoSeeder extends Seeder
                 'stock' => 15,
             ],
             [
-                'category' => 'sandals',
+                'category' => 'chappals',
                 'name' => 'Brown Casual Sandals',
                 'slug' => 'brown-casual-sandals',
-                'description' => 'Lightweight brown sandals.',
+                'description' => 'Lightweight brown chappals.',
                 'price' => 699,
                 'compare_price' => 899,
                 'sku' => 'BEXO-SAND-001',
                 'stock' => 25,
-            ],
-            [
-                'category' => 'watches',
-                'name' => 'Classic Black Watch',
-                'slug' => 'classic-black-watch',
-                'description' => 'Elegant black wrist watch.',
-                'price' => 999,
-                'compare_price' => 1499,
-                'sku' => 'BEXO-WATCH-001',
-                'stock' => 12,
             ],
             [
                 'category' => 'sunglasses',
@@ -103,16 +114,6 @@ class BexoSeeder extends Seeder
                 'compare_price' => 699,
                 'sku' => 'BEXO-SUN-001',
                 'stock' => 30,
-            ],
-            [
-                'category' => 'bags',
-                'name' => 'Black Travel Bag',
-                'slug' => 'black-travel-bag',
-                'description' => 'Spacious bag for travel and everyday use.',
-                'price' => 1199,
-                'compare_price' => 1599,
-                'sku' => 'BEXO-BAG-001',
-                'stock' => 10,
             ],
             [
                 'category' => 'bracelets',
@@ -127,7 +128,6 @@ class BexoSeeder extends Seeder
         ];
 
         foreach ($products as $productData) {
-
             $category = Category::where(
                 'slug',
                 $productData['category']
@@ -149,7 +149,6 @@ class BexoSeeder extends Seeder
                 ]
             );
 
-            // 3. Add sample variants for shoes
             if ($productData['category'] === 'shoes') {
                 foreach (['7', '8', '9'] as $size) {
                     ProductVariant::updateOrCreate(
@@ -167,6 +166,6 @@ class BexoSeeder extends Seeder
             }
         }
 
-        $this->command->info('Bexo sample data created successfully!');
+        $this->command->info('Bexo categories and products updated!');
     }
 }

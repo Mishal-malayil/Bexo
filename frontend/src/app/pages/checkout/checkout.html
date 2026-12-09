@@ -1,1 +1,171 @@
-<p>checkout works!</p>
+<section class="checkout-page">
+  <div class="container">
+
+    <div class="checkout-heading">
+      <h1>Checkout</h1>
+      <p>Complete your delivery details to place your order.</p>
+    </div>
+
+    @if (loading) {
+      <p class="text-center py-5">Loading checkout...</p>
+    }
+
+    @if (errorMessage) {
+      <p class="text-danger">{{ errorMessage }}</p>
+    }
+
+    @if (!loading && cartItems.length === 0) {
+      <div class="empty-checkout">
+        <h3>Your cart is empty</h3>
+        <a routerLink="/products" class="btn-bexo">Continue Shopping</a>
+      </div>
+    }
+
+    @if (!loading && cartItems.length > 0) {
+      <div class="row g-4">
+
+        <!-- Delivery Information -->
+        <div class="col-lg-7">
+          <div class="checkout-card">
+            <h3>Delivery Information</h3>
+
+            <form>
+              <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                  [(ngModel)]="customer.name"
+                  name="name">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="Enter your phone number"
+                  [(ngModel)]="customer.phone"
+                  name="phone">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Delivery Address</label>
+                <textarea
+                  class="form-control"
+                  rows="3"
+                  placeholder="House name, street, area"
+                  [(ngModel)]="customer.address"
+                  name="address"></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">District</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Enter district"
+                    [(ngModel)]="customer.district"
+                    name="district">
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">State</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    [(ngModel)]="customer.state"
+                    name="state">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">PIN Code</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="6-digit PIN code"
+                  [(ngModel)]="customer.pincode"
+                  name="pincode">
+              </div>
+            </form>
+
+            <div class="payment-method">
+              <h4>Payment Method</h4>
+
+              <label class="cod-option">
+                <input type="radio" checked disabled>
+                <span>
+                  <strong>Cash on Delivery</strong>
+                  <small>Pay when your order arrives.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="col-lg-5">
+          <div class="checkout-card order-summary">
+            <h3>Your Order</h3>
+
+            @for (item of cartItems; track item.id) {
+              <div class="checkout-product">
+                <div class="checkout-product-image">
+                  @if (item.product.images?.length > 0) {
+                    <img
+                      [src]="item.product.images[0].image_url"
+                      [alt]="item.product.name">
+                  }
+                </div>
+
+                <div class="checkout-product-info">
+                  <strong>{{ item.product.name }}</strong>
+                  @if (item.variant) {
+                    <small>Size: {{ item.variant.size }}</small>
+                  }
+                  <small>Quantity: {{ item.quantity }}</small>
+                </div>
+
+                <strong>
+                  ₹{{ getItemPrice(item).toFixed(2) }}
+                </strong>
+              </div>
+            }
+
+            <hr>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong>₹{{ total.toFixed(2) }}</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery</span>
+              <strong>Free</strong>
+            </div>
+
+            <hr>
+
+            <div class="summary-row total-row">
+              <strong>Total</strong>
+              <strong>₹{{ total.toFixed(2) }}</strong>
+            </div>
+
+            <button class="btn-bexo w-100 mt-4" disabled>
+              Place Order
+            </button>
+
+            <p class="secure-note">
+              Cash on Delivery · Secure Shopping
+            </p>
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</section>

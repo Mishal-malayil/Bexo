@@ -1,1 +1,167 @@
-<p>product-details works!</p>
+
+<section class="product-details-page">
+  <div class="container">
+
+    @if (loading) {
+      <p class="text-center">Loading product...</p>
+    }
+
+    @if (errorMessage) {
+      <p class="text-danger text-center">{{ errorMessage }}</p>
+    }
+
+    @if (!loading && product) {
+
+      <div class="product-breadcrumb">
+        <a routerLink="/">Home</a> /
+        <a routerLink="/products">Products</a> /
+        {{ product.name }}
+      </div>
+
+      <div class="row g-5">
+
+        <div class="col-lg-6">
+
+  <!-- Main Image -->
+  <div class="details-image">
+    @if (selectedImage) {
+      <img [src]="selectedImage" [alt]="product.name">
+    } @else {
+      <div class="no-image">No Image Available</div>
+    }
+  </div>
+
+  <!-- Image Thumbnails -->
+  @if (product.images?.length > 1) {
+    <div class="thumbnail-list">
+      @for (image of product.images; track image.id) {
+        <div
+          class="thumbnail"
+          [class.active]="selectedImage === image.image_url"
+          (click)="selectImage(image.image_url)">
+
+          <img [src]="image.image_url" [alt]="product.name">
+
+        </div>
+      }
+    </div>
+  }
+
+</div>
+
+        <!-- Product Information -->
+        <div class="col-lg-6">
+          <div class="details-info">
+
+            <span class="product-category">
+              {{ product.category?.name }}
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="details-price">
+              <strong>₹{{ product.price }}</strong>
+
+              @if (product.compare_price) {
+                <del>₹{{ product.compare_price }}</del>
+              }
+            </div>
+
+            <p class="product-description">
+              {{ product.description }}
+            </p>
+
+            
+
+<!-- Product Size Selection -->
+@if (product.variants?.length > 0) {
+  <div class="product-sizes">
+    <h5>Select Size</h5>
+
+    <div class="size-list">
+      @for (variant of product.variants; track variant.id) {
+        <button
+          type="button"
+          class="size-option"
+          [class.active]="selectedVariant?.id === variant.id"
+          [disabled]="variant.stock <= 0"
+          (click)="selectVariant(variant)">
+          {{ variant.size }}
+        </button>
+      }
+    </div>
+  </div>
+} @else {
+  <p class="text-muted">No sizes available for this product.</p>
+}
+
+
+<!-- Quantity -->
+<div class="quantity-section">
+  <h5>Quantity</h5>
+
+  <div class="quantity-control">
+    <button
+      type="button"
+      (click)="decreaseQuantity()"
+      [disabled]="quantity <= 1">
+      −
+    </button>
+
+    <span>{{ quantity }}</span>
+
+    <button
+      type="button"
+      (click)="increaseQuantity()"
+      [disabled]="quantity >= availableStock">
+      +
+    </button>
+  </div>
+</div>
+
+<!-- Stock -->
+<div class="stock-info">
+  @if (availableStock > 0) {
+    Available stock: {{ availableStock }}
+  } @else {
+    Out of stock
+  }
+</div>
+
+<!-- Add to Cart -->
+<button
+  class="btn-bexo w-100 mt-4"
+  [disabled]="addingToCart || availableStock <= 0 ||
+    (product.variants?.length > 0 && !selectedVariant)"
+  (click)="addToCart()">
+
+  {{ addingToCart ? 'Adding...' : 'Add to Cart' }}
+</button>
+
+@if (cartMessage) {
+  <p class="text-success mt-3">{{ cartMessage }}</p>
+}
+
+@if (cartError) {
+  <p class="text-danger mt-3">{{ cartError }}</p>
+}
+
+
+            
+
+            
+
+            <div class="product-benefits mt-4">
+              <p>✓ Cash on Delivery Available</p>
+              <p>✓ Quality Products</p>
+              <p>✓ Secure Shopping</p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    }
+
+  </div>
+</section>

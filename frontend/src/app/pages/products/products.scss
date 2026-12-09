@@ -1,0 +1,403 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Local Tokens ----------
+
+$prod-ink: #04122f;
+$prod-navy: #0a2f7a;
+$prod-royal: #1b56c8;
+$prod-sky: #8fc3ff;
+$prod-bg: #f8faff;
+$prod-card: #ffffff;
+$prod-muted: #64748b;
+$prod-border: rgba($prod-royal, 0.14);
+
+$prod-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$prod-font-body: "DM Sans", system-ui, sans-serif;
+$prod-md: 767.98px;
+
+@mixin prod-md-down {
+  @media (max-width: $prod-md) {
+    @content;
+  }
+}
+
+@mixin prod-scroll-enabled {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @content;
+    }
+  }
+}
+
+@mixin prod-scroll-anim($name, $start: "entry 0%", $end: "entry 65%") {
+  animation: $name linear both;
+  animation-timeline: view();
+  animation-range: #{$start} #{$end};
+}
+
+// ---------- Page Shell ----------
+
+.products-page {
+  position: relative;
+  isolation: isolate;
+  padding: 4.5rem 0 6rem;
+  min-height: 100vh;
+  background: linear-gradient(180deg, $prod-bg 0%, #eaf3ff 100%);
+  color: $prod-ink;
+  font-family: $prod-font-body;
+
+  @include prod-md-down {
+    padding: 2.75rem 0 4rem;
+  }
+
+  // Subtle ambient glow at the top of the catalog
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto 0;
+    height: 360px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 20% 0%, rgba($prod-royal, 0.1), transparent 45%),
+      radial-gradient(circle at 85% 10%, rgba($prod-sky, 0.24), transparent 42%);
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------- Heading ----------
+
+.products-heading {
+  text-align: center;
+  max-width: 38rem;
+  margin: 0 auto 3.5rem;
+
+  .section-label {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba($prod-royal, 0.1);
+    color: $prod-royal;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0.9rem 0 0.65rem;
+    font-family: $prod-font-display;
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $prod-ink;
+
+    @include prod-md-down {
+      font-size: 2.3rem;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: $prod-muted;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+}
+
+// ---------- Filter Sidebar ----------
+
+.filter-sidebar {
+  position: sticky;
+  top: 92px;
+  padding: 1.6rem;
+  border: 1px solid $prod-border;
+  border-radius: 1.15rem;
+  background: $prod-card;
+  box-shadow: 0 12px 30px rgba($prod-navy, 0.06);
+
+  @include prod-md-down {
+    position: static;
+    margin-bottom: 1.75rem;
+    padding: 1.25rem;
+  }
+
+  h4 {
+    margin: 0 0 1.25rem;
+    font-family: $prod-font-display;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $prod-ink;
+  }
+}
+
+.filter-group {
+  padding: 1.25rem 0 0.25rem;
+  border-top: 1px solid rgba($prod-ink, 0.08);
+
+  h5 {
+    margin: 0 0 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $prod-ink;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 0.5rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.55rem;
+    color: $prod-muted;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgba($prod-royal, 0.07);
+      color: $prod-royal;
+      transform: translateX(3px);
+    }
+  }
+}
+.filter-group button {
+  display: block;
+  border: none;
+  background: transparent;
+  color: #687386;
+  font-size: 14px;
+  padding: 7px 0;
+  cursor: pointer;
+  transition: 0.2s;
+
+  &:hover {
+    color: #0057d9;
+    font-weight: 700;
+  }
+}
+.search-box {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+
+  input {
+    height: 48px;
+    border-radius: 7px;
+  }
+
+  button {
+    padding: 0 22px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+}
+
+.category-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  color: $prod-muted;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: rgba($prod-royal, 0.07);
+    color: $prod-royal;
+    transform: translateX(3px);
+  }
+
+  &.active {
+    background: $prod-ink;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba($prod-ink, 0.18);
+
+    &::after {
+      content: "→";
+      color: $prod-sky;
+      font-size: 0.85rem;
+    }
+  }
+}
+
+// ---------- Search & Sort Toolbar ----------
+
+.products-toolbar {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1.75rem;
+
+  @include prod-md-down {
+    flex-direction: column;
+  }
+
+  input,
+  select {
+    height: 48px;
+    border-radius: 0.75rem;
+    border: 1.5px solid rgba($prod-ink, 0.12);
+    background-color: $prod-card;
+    color: $prod-ink;
+    font-size: 0.92rem;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba($prod-navy, 0.03);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $prod-royal;
+      box-shadow: 0 0 0 4px rgba($prod-royal, 0.12);
+    }
+  }
+
+  select {
+    max-width: 220px;
+    cursor: pointer;
+
+    @include prod-md-down {
+      max-width: 100%;
+    }
+  }
+}
+
+// ---------- Products Grid & Card ----------
+
+.products-grid {
+  min-height: 400px;
+}
+
+// ---------- Option 1: Editorial Streetwear Lookbook Card ----------
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid rgba(4, 18, 47, 0.08);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(4, 18, 47, 0.06);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+
+  // Top accent bar that slides in on hover
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 3;
+    background: linear-gradient(90deg, #04122f, #1b56c8, #8fc3ff);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(27, 86, 200, 0.35);
+    box-shadow: 0 24px 48px rgba(10, 47, 122, 0.16);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    .product-image img {
+      transform: scale(1.08);
+    }
+
+    .product-info h5 {
+      color: #1b56c8;
+    }
+
+    .product-price::after {
+      background: #1b56c8;
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+  }
+}
+
+.product-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  background: linear-gradient(145deg, #eef3fa 0%, #dfe9f7 100%);
+  overflow: hidden;
+
+  // Subtle dark vignette at the bottom edge of the photo
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 32%;
+    background: linear-gradient(180deg, transparent, rgba(4, 18, 47, 0.14));
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.2rem 1.25rem;
+  background: #ffffff;
+
+  h5 {
+    margin: 0 0 0.75rem;
+    font-family: "Big Shoulders Display", "Arial Narrow", sans-serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    color: #04122f;
+    transition: color 0.25s ease;
+  }
+}
+
+
+// ---------- Keyframes ----------
+
+@keyframes prod-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

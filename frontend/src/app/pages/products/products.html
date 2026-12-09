@@ -1,1 +1,184 @@
-<p>products works!</p>
+<section class="products-page">
+  <div class="container">
+
+    <div class="products-heading">
+      <span class="section-label">BEXO COLLECTION</span>
+      <h1>Shop All Products</h1>
+      <p>Discover your perfect style with BEXO.</p>
+    </div>
+
+    <div class="row">
+
+      <!-- Sidebar -->
+      <div class="col-lg-3">
+        <div class="filter-sidebar">
+          <h4>Filters</h4>
+
+          <div class="filter-group">
+  <h5>Categories</h5>
+
+  <a
+    routerLink="/products"
+    class="category-filter"
+    [class.active]="selectedCategory === ''">
+    All Products
+  </a>
+
+  <a
+    routerLink="/products"
+    [queryParams]="{category: 'shoes'}"
+    class="category-filter"
+    [class.active]="selectedCategory === 'shoes'">
+    Shoes
+  </a>
+
+  <a
+    routerLink="/products"
+    [queryParams]="{category: 'chappals'}"
+    class="category-filter"
+    [class.active]="selectedCategory === 'chappals'">
+    Chappals
+  </a>
+
+  <a
+    routerLink="/products"
+    [queryParams]="{category: 'sunglasses'}"
+    class="category-filter"
+    [class.active]="selectedCategory === 'sunglasses'">
+    Sunglasses
+  </a>
+
+  <a
+    routerLink="/products"
+    [queryParams]="{category: 'bracelets'}"
+    class="category-filter"
+    [class.active]="selectedCategory === 'bracelets'">
+    Bracelets
+  </a>
+</div>
+
+          <div class="filter-group">
+  <h5>Price Range</h5>
+
+  <button (click)="applyPriceFilter(0, 1000)">
+    ₹0 – ₹1,000
+  </button>
+
+  <button (click)="applyPriceFilter(1000, 2000)">
+    ₹1,000 – ₹2,000
+  </button>
+
+  <button (click)="applyPriceFilter(2000, 5000)">
+    ₹2,000 – ₹5,000
+  </button>
+
+  <button (click)="applyPriceFilter(5000, null)">
+    ₹5,000+
+  </button>
+
+  <button (click)="applyPriceFilter(null, null)">
+    Clear Price Filter
+  </button>
+</div>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="col-lg-9">
+
+        <div class="products-toolbar">
+
+  <div class="search-box">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search products..."
+      [value]="searchTerm"
+      (input)="searchTerm = $any($event.target).value"
+      (keyup.enter)="loadProducts()">
+
+    <button
+      type="button"
+      class="btn-bexo"
+      (click)="loadProducts()">
+      <i class="bi bi-search"></i>
+      Search
+    </button>
+  </div>
+
+  <select
+  class="form-select"
+  (change)="sortProducts($any($event.target).value)">
+
+  <option value="default">Sort By: Default</option>
+  <option value="low">Price: Low to High</option>
+  <option value="high">Price: High to Low</option>
+  <option value="newest">Newest First</option>
+
+</select>
+
+</div>
+
+        
+<div class="products-grid">
+
+  @if (loading) {
+    <p class="text-center">Loading products...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+  }
+
+  @if (!loading && products.length === 0 && !errorMessage) {
+    <p class="text-center">No products found.</p>
+  }
+
+  <div class="row g-4">
+    @for (item of products; track item.id) {
+      <div class="col-6 col-md-6 col-xl-4">
+
+        <div class="product-card">
+
+          <a [routerLink]="['/product', item.slug]">
+            <div class="product-image">
+              @if (item.images?.length > 0) {
+                <img
+                  [src]="'http://127.0.0.1:8000/storage/' + item.images[0].image_path"
+                  [alt]="item.name">
+              } @else {
+                <div class="no-image">No Image Available</div>
+              }
+            </div>
+          </a>
+
+          <div class="product-info">
+            <h5>{{ item.name }}</h5>
+
+            <div class="product-price">
+              <strong>₹{{ item.price }}</strong>
+
+              @if (item.compare_price) {
+                <del>₹{{ item.compare_price }}</del>
+              }
+            </div>
+
+            <button class="btn btn-bexo w-100 mt-3">
+              Add to Cart
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    }
+  </div>
+
+</div>
+
+
+      </div>
+
+    </div>
+  </div>
+</section>

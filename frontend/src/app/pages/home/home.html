@@ -83,6 +83,7 @@
   </div>
 </section>
 
+<!-- ABOUT SECTION -->
 
 <section class="about-section" id="about">
   <div class="container">
@@ -91,8 +92,8 @@
       <div class="col-lg-6">
         <div class="about-image">
           <img
-            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
-            alt="BEXO premium footwear"
+            src="/images/bexo-about.webp"
+            alt="BEXO denim low-top sneaker with red swoosh"
           >
           <div class="about-image-label">
             <strong>BEXO</strong>
@@ -138,3 +139,345 @@
     </div>
   </div>
 </section>
+
+<!--FEATURES SECTION -->
+
+<section class="categories-section cat-editorial" id="categories">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">CURATED LOOKBOOK · BEXO</span>
+        <h2>Shop By Category</h2>
+        <p>Editorial picks crafted for everyday streetwear, sun days, and clean details.</p>
+      </div>
+
+      <a routerLink="/products" class="view-all">
+        View All Products <span>→</span>
+      </a>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-6 col-md-3">
+        <a routerLink="/products"
+           [queryParams]="{category: 'shoes'}"
+           class="category-card"
+           data-index="01">
+          <div class="category-image">
+            <img src="https://i.pinimg.com/736x/97/45/33/974533600e02ea18171b412c32d687a1.jpg"
+                 alt="BEXO street sneakers editorial">
+          </div>
+          <div class="category-meta">
+            <h5>Shoes</h5>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a routerLink="/products"
+           [queryParams]="{category: 'chappals'}"
+           class="category-card"
+           data-index="02">
+          <div class="category-image">
+            <img src="https://i.pinimg.com/736x/51/08/a1/5108a134805aa29f7d614251d78fe509.jpg"
+                 alt="BEXO everyday chappals and slides">
+          </div>
+          <div class="category-meta">
+            <h5>Chappals</h5>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a routerLink="/products"
+           [queryParams]="{category: 'sunglasses'}"
+           class="category-card"
+           data-index="03">
+          <div class="category-image">
+            <img src="https://i.pinimg.com/736x/77/e9/e9/77e9e9a63ae71fee6fa8d39a4e359c21.jpg"
+                 alt="BEXO sunglasses lookbook">
+          </div>
+          <div class="category-meta">
+            <h5>Sunglasses</h5>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-6 col-md-3">
+        <a routerLink="/products"
+           [queryParams]="{category: 'bracelets'}"
+           class="category-card"
+           data-index="04">
+          <div class="category-image">
+            <img src="https://i.pinimg.com/1200x/69/bd/15/69bd1525f42f2746049f76ac91690b43.jpg"
+                 alt="BEXO wrist bracelets and accessories">
+          </div>
+          <div class="category-meta">
+            <h5>Bracelets</h5>
+            <span>Explore Collection →</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!---best sellers-->
+
+
+<section class="bestsellers-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Best Sellers</h2>
+      <p>Our most popular products</p>
+    </div>
+
+    @if (loading) {
+      <p class="text-center">Loading products...</p>
+    }
+
+    @if (errorMessage) {
+      <p class="text-center text-danger">{{ errorMessage }}</p>
+    }
+
+    <div class="row g-4">
+
+      @for (item of products; track item.id) {
+        <div class="col-lg-3 col-md-6">
+
+          <div class="product-card">
+
+            <div class="product-image">
+              @if (item.images && item.images.length > 0) {
+                <img
+                  [src]="'http://127.0.0.1:8000/storage/' + item.images[0].image_path"
+                  [alt]="item.name">
+              }
+            </div>
+
+            <div class="product-info">
+              <h5>{{ item.name }}</h5>
+
+              <p class="product-price">
+                ₹{{ item.price }}
+              </p>
+
+              <a
+                routerLink="/products"
+                class="btn btn-bexo">
+                View Product
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+  </div>
+</section>
+
+
+<!--New Arrivals Section-->
+
+
+<section class="new-arrivals-section">
+  <div class="container">
+
+    <div class="new-arrivals-heading">
+      <div>
+        <span class="section-label">JUST LANDED</span>
+        <h2>New Arrivals</h2>
+        <p>Fresh styles. New looks. Made for you.</p>
+      </div>
+
+      <a routerLink="/products" class="view-all">
+        Discover All →
+      </a>
+    </div>
+
+    <div class="new-arrivals-banner">
+      <div class="new-arrivals-content">
+        <span>THE LATEST COLLECTION</span>
+        <h3>NEW SEASON.<br>NEW STYLE.</h3>
+        <p>Discover the latest additions to the BEXO collection.</p>
+        <a routerLink="/products" class="new-arrivals-btn">
+          Shop New Arrivals →
+        </a>
+      </div>
+
+      <div class="new-arrivals-decoration">
+        <span>BEXO</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!---customer reviews section--->
+
+<section class="reviews-section">
+  <div class="container">
+
+    <div class="reviews-heading">
+      <span class="section-label">CUSTOMER STORIES</span>
+      <h2>What Our Customers Say</h2>
+      <p>Real style. Real experiences.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Review 1 -->
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>
+            "Amazing quality and comfortable shoes.
+            The design is exactly what I was looking for!"
+          </p>
+          <div class="review-customer">
+            <div class="customer-avatar">A</div>
+            <div>
+              <strong>Arjun</strong>
+              <span>Verified Customer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>
+            "Great collection and stylish products.
+            I really love the overall shopping experience."
+          </p>
+          <div class="review-customer">
+            <div class="customer-avatar">R</div>
+            <div>
+              <strong>Rahul</strong>
+              <span>Verified Customer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>
+            "Good value for money and a modern collection.
+            Definitely worth checking out!"
+          </p>
+          <div class="review-customer">
+            <div class="customer-avatar">S</div>
+            <div>
+              <strong>Shamil</strong>
+              <span>Verified Customer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!------footer-->
+<footer class="bexo-footer">
+
+  <div class="container">
+
+    <div class="row g-4 footer-main">
+
+      <!-- Brand -->
+      <div class="col-lg-4 col-md-6">
+        <a routerLink="/" class="footer-logo">
+          BEXO<span>.</span>
+        </a>
+
+        <p class="footer-description">
+          Step into your style with BEXO.
+          Discover modern footwear and accessories
+          designed for your everyday lifestyle.
+        </p>
+
+        <div class="footer-socials">
+          <a href="https://instagram.com/" target="_blank"
+             rel="noopener noreferrer" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="https://facebook.com/" target="_blank"
+             rel="noopener noreferrer" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="https://youtube.com/" target="_blank"
+             rel="noopener noreferrer" aria-label="YouTube">
+            <i class="bi bi-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shopping -->
+      <div class="col-6 col-lg-2 col-md-6">
+        <h5>SHOP</h5>
+        <ul>
+          <li><a routerLink="/products">All Products</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'shoes'}">Shoes</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'chappals'}">Chappals</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'sunglasses'}">Sunglasses</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'bracelets'}">Bracelets</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Support -->
+      <div class="col-6 col-lg-2 col-md-6">
+        <h5>SUPPORT</h5>
+        <ul>
+          <li><a routerLink="/contact">Contact Us</a></li>
+          <li><a routerLink="/orders">Track Order</a></li>
+          <li><a routerLink="/returns">Returns</a></li>
+          <li><a routerLink="/faq">FAQs</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-4 col-md-6">
+        <h5>GET IN TOUCH</h5>
+
+        <div class="footer-contact">
+          <i class="bi bi-envelope"></i>
+          <span>support@bexo.com</span>
+        </div>
+
+        <div class="footer-contact">
+          <i class="bi bi-geo-alt"></i>
+          <span>Kerala, India</span>
+        </div>
+
+        <div class="footer-contact">
+          <i class="bi bi-truck"></i>
+          <span>Cash on Delivery Available</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 BEXO. All Rights Reserved.</p>
+      <p>Designed with care for your everyday style.</p>
+    </div>
+
+  </div>
+
+</footer>
