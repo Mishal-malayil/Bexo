@@ -154,9 +154,15 @@
               <strong>₹{{ total.toFixed(2) }}</strong>
             </div>
 
-            <button class="btn-bexo w-100 mt-4" disabled>
-              Place Order
-            </button>
+            <button
+  type="button"
+  class="btn-bexo w-100"
+  [disabled]="placingOrder || cartItems.length === 0"
+  (click)="placeOrder()">
+
+  {{ placingOrder ? 'Placing Order...' : 'Place Order' }}
+
+</button>
 
             <p class="secure-note">
               Cash on Delivery · Secure Shopping

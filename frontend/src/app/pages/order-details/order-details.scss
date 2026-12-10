@@ -1,0 +1,638 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Local Tokens ----------
+
+$od-ink: #04122f;
+$od-navy: #0a2f7a;
+$od-royal: #1b56c8;
+$od-sky: #8fc3ff;
+$od-ice: #eaf3ff;
+$od-surface: #f8faff;
+$od-muted: #64748b;
+$od-border: rgba($od-royal, 0.16);
+
+$od-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$od-font-body: "DM Sans", system-ui, sans-serif;
+$od-md: 767.98px;
+$od-sm: 575.98px;
+
+@mixin od-md-down {
+  @media (max-width: $od-md) {
+    @content;
+  }
+}
+
+@mixin od-sm-down {
+  @media (max-width: $od-sm) {
+    @content;
+  }
+}
+
+// ---------- Page Shell ----------
+
+.order-details-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 80vh;
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(4rem, 7vw, 6rem);
+  background: linear-gradient(180deg, $od-surface 0%, #ffffff 45%, $od-ice 100%);
+  color: $od-ink;
+  font-family: $od-font-body;
+  overflow-x: clip;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto 0;
+    height: 360px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 16% 10%, rgba($od-royal, 0.11), transparent 46%),
+      radial-gradient(circle at 86% 8%, rgba($od-sky, 0.24), transparent 42%);
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------- Breadcrumb ----------
+
+.breadcrumb-area {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid $od-border;
+  box-shadow: 0 6px 18px rgba($od-navy, 0.05);
+  font-size: 0.82rem;
+  color: $od-muted;
+
+  a {
+    color: $od-royal;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $od-ink;
+      text-decoration: underline;
+    }
+  }
+
+  strong {
+    color: $od-ink;
+    font-weight: 800;
+  }
+}
+
+// ---------- Page Heading ----------
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+
+  @include od-md-down {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .section-label {
+    display: inline-block;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    background: rgba($od-royal, 0.1);
+    color: $od-royal;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0.65rem 0 0.4rem;
+    font-family: $od-font-display;
+    font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $od-ink;
+  }
+
+  p {
+    color: $od-muted;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid $od-border;
+    color: $od-royal;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba($od-navy, 0.05);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $od-ink;
+      border-color: $od-ink;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ---------- Shared Card Frame ----------
+
+.order-main-card,
+.details-card {
+  background: #ffffff;
+  border: 1.5px solid $od-border;
+  border-radius: 1.75rem 0 1.75rem 0;
+  padding: clamp(1.2rem, 2.5vw, 1.75rem);
+  box-shadow: 0 10px 28px rgba($od-navy, 0.06);
+
+  @include od-sm-down {
+    border-radius: 1.25rem 0 1.25rem 0;
+  }
+}
+
+.order-main-card {
+  margin-bottom: 1.4rem;
+}
+
+.details-card {
+  margin-bottom: 1.4rem;
+
+  h4 {
+    font-family: $od-font-display;
+    font-size: clamp(1.35rem, 2vw, 1.6rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $od-ink;
+    margin: 0;
+  }
+}
+
+// ---------- Top Order Banner ----------
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba($od-ink, 0.09);
+
+  @include od-sm-down {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .info-label {
+    display: block;
+    color: $od-muted;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h4 {
+    margin: 0.35rem 0 0.3rem;
+    font-family: $od-font-display;
+    font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: $od-ink;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: $od-muted;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  white-space: nowrap;
+  background: #fff4d6;
+  color: #946200;
+
+  &.status-processing {
+    background: $od-ice;
+    color: $od-royal;
+  }
+
+  &.status-shipped {
+    background: #f0eaff;
+    color: #6541a5;
+  }
+
+  &.status-delivered {
+    background: #e4f7ed;
+    color: #167343;
+  }
+
+  &.status-cancelled {
+    background: #feeceb;
+    color: #b42318;
+  }
+}
+
+// ---------- Order Summary Metadata Grid ----------
+
+.order-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem 1.5rem;
+  padding-top: 1.25rem;
+
+  @include od-md-down {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include od-sm-down {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.95rem;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  span {
+    color: $od-muted;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    color: $od-ink;
+    font-size: 0.95rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  .total-price {
+    color: $od-royal;
+    font-size: 1.3rem;
+    font-weight: 900;
+  }
+}
+
+// ---------- Card Heading ----------
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba($od-ink, 0.09);
+
+  span {
+    color: $od-muted;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+// ---------- Ordered Products List ----------
+
+.ordered-product {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px dashed rgba($od-ink, 0.1);
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0.15rem;
+  }
+
+  &:hover {
+    .product-image {
+      border-color: rgba($od-royal, 0.45);
+      box-shadow: 0 10px 20px rgba($od-navy, 0.1);
+
+      img {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  .product-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    padding: 0.35rem;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #edf4ff 75%, #dce9fc 100%);
+    border: 1px solid rgba($od-royal, 0.15);
+    border-radius: 1rem 0 1rem 0;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .no-image {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: 100%;
+      color: $od-muted;
+      font-size: 1.65rem;
+    }
+  }
+
+  .product-info {
+    min-width: 0;
+
+    h5 {
+      margin: 0 0 0.35rem;
+      font-family: $od-font-display;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: $od-ink;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0 0 0.22rem;
+      color: $od-muted;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    span {
+      display: inline-block;
+      margin-top: 0.15rem;
+      color: $od-royal;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+  }
+
+  .item-total {
+    color: $od-ink;
+    font-size: 1.05rem;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  @include od-sm-down {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 0.75rem 0.9rem;
+    padding: 0.9rem 0;
+
+    .product-image {
+      width: 76px;
+      height: 76px;
+      border-radius: 0.8rem 0 0.8rem 0;
+
+      .no-image {
+        font-size: 1.3rem;
+      }
+    }
+
+    .product-info h5 {
+      font-size: 1.15rem;
+    }
+
+    .item-total {
+      grid-column: 1 / -1;
+      justify-self: flex-end;
+      font-size: 0.98rem;
+      color: $od-royal;
+    }
+  }
+}
+
+// ---------- Price Breakdown Card ----------
+
+.price-card {
+  h4 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba($od-ink, 0.09);
+  }
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.65rem 0;
+
+  span {
+    color: $od-muted;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  strong {
+    color: $od-ink;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  &.final-total {
+    margin-top: 0.65rem;
+    padding-top: 1rem;
+    border-top: 1.5px dashed rgba($od-ink, 0.14);
+
+    span {
+      color: $od-ink;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    strong {
+      color: $od-royal;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+  }
+}
+
+// ---------- Delivery Address Card ----------
+
+.delivery-card {
+  .card-heading {
+    justify-content: flex-start;
+
+    i {
+      color: $od-royal;
+      margin-right: 0.45rem;
+      font-size: 1.1rem;
+    }
+  }
+}
+
+.delivery-info {
+  padding-top: 1.1rem;
+
+  h5 {
+    color: $od-ink;
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0 0 0.55rem;
+  }
+
+  p {
+    color: $od-muted;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin: 0 0 0.4rem;
+  }
+
+  .phone-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: $od-surface;
+    border: 1px solid $od-border;
+    color: $od-ink;
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    i {
+      color: $od-royal;
+    }
+  }
+}
+
+// ---------- Order & Payment Status Card ----------
+
+.status-card {
+  h4 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba($od-ink, 0.09);
+  }
+}
+
+.status-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.65rem 0;
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: #e6a700;
+    box-shadow: 0 0 0 4px rgba(230, 167, 0, 0.18);
+  }
+
+  .payment-dot {
+    background: $od-royal;
+    box-shadow: 0 0 0 4px rgba($od-royal, 0.18);
+  }
+
+  strong {
+    display: block;
+    color: $od-ink;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-transform: capitalize;
+  }
+
+  p {
+    color: $od-muted;
+    font-size: 0.82rem;
+    margin: 0.25rem 0 0;
+  }
+}
+
+// ---------- Primary CTA Button ----------
+
+.btn-bexo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.8rem 1.65rem;
+  border: 2px solid $od-ink;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $od-royal 50%, $od-ink 50%) 100% 0 / 200% 100%;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba($od-ink, 0.16);
+  transition:
+    background-position 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    background-position: 0 0;
+    border-color: $od-royal;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba($od-royal, 0.26);
+    color: #ffffff;
+  }
+}

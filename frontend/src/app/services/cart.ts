@@ -56,4 +56,23 @@ export class Cart {
       { headers: this.getHeaders() }
     );
   }
+  placeOrder(orderData: any): Observable<any> {
+  return this.http.post(
+    'http://127.0.0.1:8000/api/orders',
+    orderData,
+    { headers: this.getHeaders() }
+  );
+}
+getOrders(): Observable<any> {
+  return this.http.get(
+    'http://127.0.0.1:8000/api/orders',
+    { headers: this.getHeaders() }
+  );
+}
+getOrderById(id: number): Observable<any> {
+  return this.http.get(
+    `http://127.0.0.1:8000/api/orders/${id}`,
+    { headers: this.getHeaders() }
+  );
+}
 }

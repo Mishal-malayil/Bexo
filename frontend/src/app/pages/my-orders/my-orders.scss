@@ -1,0 +1,461 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Local Tokens ----------
+
+$ord-ink: #04122f;
+$ord-navy: #0a2f7a;
+$ord-royal: #1b56c8;
+$ord-sky: #8fc3ff;
+$ord-ice: #eaf3ff;
+$ord-surface: #f8faff;
+$ord-muted: #64748b;
+$ord-border: rgba($ord-royal, 0.16);
+
+$ord-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$ord-font-body: "DM Sans", system-ui, sans-serif;
+$ord-md: 767.98px;
+$ord-sm: 575.98px;
+
+@mixin ord-md-down {
+  @media (max-width: $ord-md) {
+    @content;
+  }
+}
+
+@mixin ord-sm-down {
+  @media (max-width: $ord-sm) {
+    @content;
+  }
+}
+
+// ---------- Page Shell ----------
+
+.my-orders-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 75vh;
+  padding: clamp(2.75rem, 5vw, 4.5rem) 0 clamp(4rem, 7vw, 6rem);
+  background: linear-gradient(180deg, $ord-surface 0%, #ffffff 45%, $ord-ice 100%);
+  color: $ord-ink;
+  font-family: $ord-font-body;
+  overflow-x: clip;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto 0;
+    height: 340px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 16% 10%, rgba($ord-royal, 0.11), transparent 46%),
+      radial-gradient(circle at 86% 8%, rgba($ord-sky, 0.24), transparent 42%);
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .orders-heading {
+    margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+
+    .section-label {
+      display: inline-block;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba($ord-royal, 0.1);
+      color: $ord-royal;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      margin: 0 0 0.45rem;
+      font-family: $ord-font-display;
+      font-size: clamp(2.35rem, 4.8vw, 3.5rem);
+      font-weight: 900;
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: $ord-ink;
+    }
+
+    p {
+      margin: 0;
+      color: $ord-muted;
+      font-size: clamp(0.9rem, 1.5vw, 1rem);
+      line-height: 1.5;
+    }
+  }
+}
+
+// ---------- Orders List & Card ----------
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.order-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid $ord-border;
+  border-radius: 1.75rem 0 1.75rem 0;
+  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+  box-shadow: 0 10px 26px rgba($ord-navy, 0.06);
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    border-color 0.25s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $ord-royal;
+    box-shadow: 0 18px 40px rgba($ord-navy, 0.12);
+  }
+
+  @include ord-sm-down {
+    border-radius: 1.25rem 0 1.25rem 0;
+  }
+
+  // Header
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba($ord-ink, 0.09);
+
+    @include ord-sm-down {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    span:first-child {
+      display: block;
+      color: $ord-muted;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h5 {
+      margin: 0.35rem 0 0;
+      font-family: $ord-font-display;
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: $ord-ink;
+      overflow-wrap: anywhere;
+    }
+
+    .order-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    .status-pending {
+      color: #946200;
+      background: #fff4d6;
+    }
+
+    .status-processing {
+      color: $ord-royal;
+      background: $ord-ice;
+    }
+
+    .status-shipped {
+      color: #6541a5;
+      background: #f0eaff;
+    }
+
+    .status-delivered {
+      color: #167343;
+      background: #e4f7ed;
+    }
+
+    .status-cancelled {
+      color: #b42318;
+      background: #feeceb;
+    }
+  }
+
+  // Metadata Grid
+  .order-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba($ord-ink, 0.09);
+
+    @include ord-md-down {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include ord-sm-down {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+
+    span {
+      color: $ord-muted;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      color: $ord-ink;
+      font-size: 0.95rem;
+      font-weight: 800;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // Line Items
+  .order-products {
+    padding-top: 1.1rem;
+
+    .order-product {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px dashed rgba($ord-ink, 0.1);
+      transition: transform 0.25s ease;
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0.2rem;
+      }
+
+      &:hover {
+        .product-image {
+          border-color: rgba($ord-royal, 0.45);
+          box-shadow: 0 10px 20px rgba($ord-navy, 0.1);
+
+          img {
+            transform: scale(1.06);
+          }
+        }
+      }
+
+      .product-image {
+        width: 96px;
+        height: 96px;
+        flex-shrink: 0;
+        padding: 0.35rem;
+        background: radial-gradient(circle at 50% 45%, #ffffff 0%, #edf4ff 75%, #dce9fc 100%);
+        border: 1px solid rgba($ord-royal, 0.15);
+        border-radius: 1rem 0 1rem 0;
+        overflow: hidden;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          display: block;
+          transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .no-image {
+          width: 100%;
+          height: 100%;
+          display: grid;
+          place-items: center;
+          color: $ord-muted;
+          font-size: 1.65rem;
+        }
+      }
+
+      .product-info {
+        min-width: 0;
+
+        h6 {
+          margin: 0 0 0.3rem;
+          font-family: $ord-font-display;
+          font-size: 1.3rem;
+          font-weight: 900;
+          line-height: 1.02;
+          letter-spacing: 0.01em;
+          text-transform: uppercase;
+          color: $ord-ink;
+          overflow-wrap: anywhere;
+        }
+
+        p {
+          margin: 0 0 0.2rem;
+          color: $ord-muted;
+          font-size: 0.82rem;
+          font-weight: 500;
+          line-height: 1.35;
+        }
+
+        span {
+          display: inline-block;
+          margin-top: 0.15rem;
+          color: $ord-royal;
+          font-size: 0.78rem;
+          font-weight: 800;
+          letter-spacing: 0.03em;
+          text-transform: uppercase;
+        }
+      }
+
+      > strong {
+        color: $ord-ink;
+        font-size: 1.05rem;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      @include ord-sm-down {
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 0.75rem 0.9rem;
+        padding: 0.85rem 0;
+
+        .product-image {
+          width: 74px;
+          height: 74px;
+          border-radius: 0.8rem 0 0.8rem 0;
+
+          .no-image {
+            font-size: 1.3rem;
+          }
+        }
+
+        .product-info {
+          h6 {
+            font-size: 1.15rem;
+          }
+        }
+
+        > strong {
+          grid-column: 1 / -1;
+          justify-self: flex-end;
+          font-size: 0.98rem;
+          color: $ord-royal;
+        }
+      }
+    }
+  }
+}
+
+// ---------- Empty Orders State ----------
+
+.empty-orders {
+  text-align: center;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem);
+  background: #ffffff;
+  border: 1.5px dashed rgba($ord-royal, 0.3);
+  border-radius: 2rem 0 2rem 0;
+  box-shadow: 0 12px 30px rgba($ord-navy, 0.06);
+
+  i {
+    display: block;
+    color: $ord-royal;
+    font-size: 3.75rem;
+    margin-bottom: 1.15rem;
+  }
+
+  h3 {
+    margin: 0 0 0.45rem;
+    font-family: $ord-font-display;
+    font-size: clamp(1.75rem, 3.5vw, 2.15rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    color: $ord-ink;
+  }
+
+  p {
+    color: $ord-muted;
+    margin: 0 0 1.65rem;
+    font-size: 0.95rem;
+  }
+}
+
+// ---------- Primary CTA Button ----------
+
+.btn-bexo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.8rem 1.65rem;
+  border: 2px solid $ord-ink;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $ord-royal 50%, $ord-ink 50%) 100% 0 / 200% 100%;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba($ord-ink, 0.16);
+  transition:
+    background-position 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    background-position: 0 0;
+    border-color: $ord-royal;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba($ord-royal, 0.26);
+    color: #ffffff;
+  }
+}
+.order-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: inherit;
+  }
+}
+
+.view-order-link {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-top: 15px;
+  margin-top: 10px;
+  border-top: 1px solid #edf0f5;
+  color: #0057D9;
+  font-size: 13px;
+  font-weight: 700;
+}
