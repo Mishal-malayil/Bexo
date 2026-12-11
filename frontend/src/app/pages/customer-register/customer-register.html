@@ -1,0 +1,102 @@
+
+<section class="register-section">
+  <div class="register-container">
+
+    <div class="register-brand">
+      <a routerLink="/" class="brand-logo">BEXO<span>.</span></a>
+      <p>Join the BEXO community</p>
+      <h2>Create your account</h2>
+      <span>Discover your style. Shop with confidence.</span>
+    </div>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm">
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Enter your full name"
+          required
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+          email
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="phone"
+          placeholder="Enter your phone number"
+          required
+          maxlength="20"
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Minimum 8 characters"
+            required
+            minlength="8"
+            class="form-control">
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input
+          type="password"
+          name="password_confirmation"
+          [(ngModel)]="password_confirmation"
+          placeholder="Confirm your password"
+          required
+          class="form-control">
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="btn-register"
+        [disabled]="loading || registerForm.invalid">
+
+        {{ loading ? 'Creating Account...' : 'Create Account' }}
+
+      </button>
+
+      <p class="login-link">
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+
+    </form>
+
+  </div>
+</section>

@@ -1,0 +1,284 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap");
+
+// ---------- Local Tokens ----------
+
+$auth-ink: #04122f;
+$auth-navy: #0a2f7a;
+$auth-royal: #1b56c8;
+$auth-sky: #8fc3ff;
+$auth-ice: #eaf3ff;
+$auth-surface: #f8faff;
+$auth-muted: #64748b;
+$auth-border: rgba($auth-royal, 0.16);
+$auth-danger: #dc2626;
+
+$auth-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+$auth-font-body: "DM Sans", system-ui, sans-serif;
+$auth-sm: 575.98px;
+
+@mixin auth-sm-down {
+  @media (max-width: $auth-sm) {
+    @content;
+  }
+}
+
+// ---------- Page Shell ----------
+
+.register-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 1.25rem;
+  background: linear-gradient(180deg, $auth-surface 0%, #ffffff 48%, $auth-ice 100%);
+  color: $auth-ink;
+  font-family: $auth-font-body;
+  overflow-x: clip;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 auto 0;
+    height: 360px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 12%, rgba($auth-royal, 0.12), transparent 45%),
+      radial-gradient(circle at 84% 10%, rgba($auth-sky, 0.25), transparent 42%);
+  }
+}
+
+// ---------- Chamfered Auth Card ----------
+
+.register-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff;
+  border: 1.5px solid $auth-border;
+  padding: clamp(1.75rem, 4.5vw, 2.65rem) clamp(1.5rem, 5vw, 2.85rem);
+  border-radius: 2.25rem 0 2.25rem 0;
+  box-shadow: 0 22px 48px rgba($auth-navy, 0.11);
+
+  @include auth-sm-down {
+    padding: 1.65rem 1.25rem;
+    border-radius: 1.5rem 0 1.5rem 0;
+  }
+
+  // Subtle angled backdrop accent behind card
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.5rem -0.5rem -0.5rem 0.5rem;
+    border-radius: 2.25rem 0 2.25rem 0;
+    background: linear-gradient(135deg, rgba($auth-royal, 0.18), rgba($auth-sky, 0.22));
+    transform: rotate(-2deg);
+    pointer-events: none;
+
+    @include auth-sm-down {
+      border-radius: 1.5rem 0 1.5rem 0;
+    }
+  }
+}
+
+// ---------- Brand Header ----------
+
+.register-brand {
+  text-align: center;
+  margin-bottom: 1.85rem;
+
+  .brand-logo {
+    display: inline-block;
+    font-family: $auth-font-display;
+    font-size: clamp(2.4rem, 6vw, 3rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: $auth-royal;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    span {
+      color: $auth-ink;
+    }
+  }
+
+  p {
+    color: $auth-muted;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    margin: 0.85rem 0 0.35rem;
+  }
+
+  h2 {
+    margin: 0.45rem 0 0.4rem;
+    font-family: $auth-font-display;
+    font-size: clamp(1.85rem, 4.5vw, 2.3rem);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: $auth-ink;
+  }
+
+  span {
+    display: inline-block;
+    color: $auth-muted;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+}
+
+// ---------- Form Fields ----------
+
+.form-group {
+  margin-bottom: 1.15rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: $auth-ink;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.72rem 0.95rem;
+    border: 1.5px solid rgba($auth-ink, 0.14);
+    border-radius: 0.75rem;
+    background: $auth-surface;
+    color: $auth-ink;
+    font-family: $auth-font-body;
+    font-size: 0.94rem;
+    font-weight: 500;
+    outline: none;
+    transition:
+      border-color 0.22s ease,
+      background-color 0.22s ease,
+      box-shadow 0.22s ease;
+
+    &:focus {
+      background: #ffffff;
+      border-color: $auth-royal;
+      box-shadow: 0 0 0 4px rgba($auth-royal, 0.12);
+    }
+  }
+}
+
+.password-wrapper {
+  position: relative;
+
+  .form-control {
+    padding-right: 4.5rem;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.25rem 0.5rem;
+    border: none;
+    border-radius: 0.45rem;
+    background: transparent;
+    color: $auth-royal;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: rgba($auth-royal, 0.09);
+      color: $auth-ink;
+    }
+  }
+}
+
+// ---------- Error Alert ----------
+
+.error-message {
+  color: $auth-danger;
+  background: #fef2f2;
+  border: 1px solid rgba($auth-danger, 0.22);
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+// ---------- Primary Submit CTA ----------
+
+.btn-register {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.35rem;
+  padding: 0.9rem 1.4rem;
+  border: 2px solid $auth-ink;
+  border-radius: 999px;
+  background: linear-gradient(90deg, $auth-royal 50%, $auth-ink 50%) 100% 0 / 200% 100%;
+  color: #ffffff;
+  font-family: $auth-font-body;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba($auth-ink, 0.18);
+  transition:
+    background-position 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    transform 0.25s ease,
+    box-shadow 0.3s ease;
+
+  &:hover:not(:disabled) {
+    background-position: 0 0;
+    border-color: $auth-royal;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba($auth-royal, 0.28);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+// ---------- Footer Link ----------
+
+.login-link {
+  text-align: center;
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba($auth-ink, 0.08);
+  color: $auth-muted;
+  font-size: 0.88rem;
+
+  a {
+    color: $auth-royal;
+    font-weight: 800;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $auth-ink;
+      text-decoration: underline;
+    }
+  }
+}

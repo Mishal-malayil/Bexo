@@ -1,0 +1,67 @@
+
+<section class="login-section">
+  <div class="login-container">
+
+    <div class="login-brand">
+      <a routerLink="/" class="brand-logo">BEXO<span>.</span></a>
+      <p>Welcome back to BEXO</p>
+      <h2>Login to your account</h2>
+      <span>Discover your style. Shop with confidence.</span>
+    </div>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm">
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+          email
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <div class="password-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            required
+            class="form-control">
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="loading || loginForm.invalid">
+
+        {{ loading ? 'Logging in...' : 'Login' }}
+
+      </button>
+
+      <p class="register-link">
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+      </p>
+
+    </form>
+
+  </div>
+</section>
